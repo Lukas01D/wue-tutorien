@@ -2,16 +2,20 @@
 
 > Für die TL. Dieses Paket lässt GPT-6.3 Astra über das Kaffee-Blatt (Tutorium 5) nachdenken: wo Leserinnen und Leser stolpern, wie es klarer wird, welche anderen Wege und Ideen es gibt. Astra rechnet nicht nach; die Zahlen sind geprüft. Ziel ist ein besseres Blatt, das nicht länger wird.
 
-## 1 Start in Codex (empfohlen)
+## 1 Start in Codex auf dem Mac (empfohlen)
 
-1. In Codex das Repository `wue-tutorien` und den Zweig `claude/astra-pruefpaket-kaffee` wählen (nach dem Merge: `main`).
-2. Im Modellwähler **GPT-6.3 Astra** wählen. Den Denk-Regler hoch stellen, den Dauerlauf (∞ neben dem Regler) beim ersten Lauf aus lassen.
+Das Paket liegt ausgepackt in `Documents/WÜ_Lernzentrum/pruefung/Astra_Pruefpaket_Kaffee_2026-12-14/` (dem Ordner des Codex-Projekts „WÜ Tutorium“).
+
+1. In Codex das Projekt **WÜ Tutorium** öffnen, „Dieser Computer“.
+2. Modell **GPT-6.3 Astra**, Denkstufe hoch oder sehr hoch. Den Dauerlauf (∞) beim ersten Lauf aus lassen.
 3. Startsatz senden:
 
 > Arbeite als Astra nach pruefung/Astra_Pruefpaket_Kaffee_2026-12-14/01_STARTPROMPT.md, Etappen 1 bis 8. Die Aufträge in AGENTS.md betreffen dich nicht.
 
-4. Astra schreibt die Ergebnisse nach `ergebnisse/kaffee/astra/` und öffnet einen Pull Request „Denkpaket Kaffee-Blatt (Astra)“.
+4. Astra schreibt die Ergebnisse in den Unterordner `Ergebnisse/` des Pakets.
 5. Claude Bescheid geben: „Astra ist fertig.“
+
+**Alternative: Codex in der Cloud.** Repository `wue-tutorien`, Zweig `claude/astra-pruefpaket-kaffee` (nach dem Merge `main`), gleicher Startsatz. Dann schreibt Astra nach `ergebnisse/kaffee/astra/` und öffnet einen Pull Request.
 
 ## 2 Start in der ChatGPT-App
 

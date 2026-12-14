@@ -53,7 +53,7 @@ Du bist hier, um zu denken, nicht um zu rechnen. Die TL setzt dich bewusst für 
 6. **Kennzeichnung:** Trenne [Beobachtung] (steht so da), [Folgerung] (deine Deutung) und [Vorschlag]. Gib bei Folgerungen an, wie sicher du bist (hoch, mittel, niedrig).
 7. **Neue Zahlen** nur, wenn eine Idee davon abhängt. Dann kurz aus den Formeln in `05_ZAHLEN.md` und als [ungeprüft] kennzeichnen. Die TL lässt sie später nachrechnen.
 8. **Keine Namen von Personen** in deinen Ergebnissen. Die Rückmeldung heißt „Rückmeldung vom Lehrstuhl“.
-9. **Nichts Vorhandenes ändern.** Du schreibst nur in `ergebnisse/kaffee/astra/`.
+9. **Nichts Vorhandenes ändern.** Du schreibst nur in deinen Ergebnisordner (Abschnitt 7).
 
 ## 4 Arbeitsweise für tiefes Denken
 
@@ -90,7 +90,8 @@ Die Dateien in `material/` sind Arbeitsmaterial. Lies dort gezielt, nicht alles 
 
 | Wo du arbeitest | Was du ablieferst |
 |:--|:--|
-| Codex | Dateien `ergebnisse/kaffee/astra/E1_…md` bis `E8_SYNTHESE.md` und `ASTRA_PROTOKOLL.md` nach `06_ANTWORTVORLAGE.md`. Nach jeder Etappe committen. Am Ende auf einem eigenen Zweig pushen und einen Pull Request mit dem Titel „Denkpaket Kaffee-Blatt (Astra)“ öffnen. |
+| Codex in einem Ordner auf dem Computer der TL (ohne Git) | Dateien `E1_…md` bis `E8_SYNTHESE.md` und `ASTRA_PROTOKOLL.md` nach `06_ANTWORTVORLAGE.md` in den Unterordner `Ergebnisse/` dieses Pakets (also `pruefung/Astra_Pruefpaket_Kaffee_2026-12-14/Ergebnisse/`). Jede Etappe sofort speichern. Kein Commit. |
+| Codex im Repository `wue-tutorien` (mit Git) | dieselben Dateien nach `ergebnisse/kaffee/astra/`. Nach jeder Etappe committen. Am Ende auf einem eigenen Zweig pushen und einen Pull Request mit dem Titel „Denkpaket Kaffee-Blatt (Astra)“ öffnen. |
 | ChatGPT-App | dieselben Dateien zum Herunterladen. Geht das nicht: `E8_SYNTHESE` im Chat, die übrigen Etappen in einem Dokument. |
 
 Die wichtigste Datei ist `E8_SYNTHESE.md`. Die TL liest sie zuerst und entscheidet danach. Umgesetzt wird später in einer anderen Sitzung.
@@ -436,7 +437,7 @@ Die Simulation rechnet mit demselben Modell; ihre Werte stimmen mit dem Blatt ü
 
 ## 1 Dateien
 
-Alle Dateien nach `ergebnisse/kaffee/astra/` (in der ChatGPT-App: zum Herunterladen).
+Alle Dateien in deinen Ergebnisordner (`01_STARTPROMPT.md`, Abschnitt 7): auf dem Computer der TL in `Ergebnisse/` dieses Pakets, im Repository nach `ergebnisse/kaffee/astra/`, in der ChatGPT-App zum Herunterladen.
 
 | Datei | Inhalt | Umfang (Richtwert) |
 |:--|:--|:--|

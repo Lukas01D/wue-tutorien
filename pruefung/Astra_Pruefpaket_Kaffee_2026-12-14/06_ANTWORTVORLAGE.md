@@ -2,7 +2,7 @@
 
 ## 1 Dateien
 
-Alle Dateien nach `ergebnisse/kaffee/astra/` (in der ChatGPT-App: zum Herunterladen).
+Alle Dateien in deinen Ergebnisordner (`01_STARTPROMPT.md`, Abschnitt 7): auf dem Computer der TL in `Ergebnisse/` dieses Pakets, im Repository nach `ergebnisse/kaffee/astra/`, in der ChatGPT-App zum Herunterladen.
 
 | Datei | Inhalt | Umfang (Richtwert) |
 |:--|:--|:--|
