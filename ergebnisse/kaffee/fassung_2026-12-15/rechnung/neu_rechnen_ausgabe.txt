@@ -1,0 +1,45 @@
+kA aus werte.py: 0.19938717547267146  Kipp aus werte.py: 63.22391188903119
+
+A) Kipppunkt in Abhaengigkeit
+  Wartezeit    5 min:  77.89 °C
+  Wartezeit   15 min:  73.86 °C
+  Wartezeit   30 min:  68.28 °C
+  Wartezeit   45 min:  63.22 °C
+  Wartezeit   60 min:  58.65 °C
+  Wartezeit   90 min:  50.77 °C
+  Wartezeit  180 min:  35.08 °C
+  Wartezeit  600 min:  20.36 °C
+  kA halb (45 min):   71.00 °C   (= 22,5 min:  71.00)
+  kA doppelt:         50.77 °C   (= 90 min:  50.77)
+  Kaffee 90 °C:       70.43 °C   (Skalierung 20+43,22*70/60 =  70.43)
+  Kaffee 70 °C:       56.02 °C
+  Milch 50 ml:       63.03 °C
+  Milch 100 ml:       63.22 °C
+  Milch 150 ml:       63.37 °C
+  Milch 200 ml:       63.47 °C
+  Kaffee 150 ml (gleiches kA):  58.80 °C
+  Kaffee 200 ml (gleiches kA):  63.22 °C
+  Kaffee 300 ml (gleiches kA):  68.22 °C
+  Raum 25 °C (Kaffee 80):   64.62 °C
+  Grenzwert t->0: thK0 = 80.0; t->unendlich: thU = 20.0
+
+B) Temperatur nach 45 min, wenn die Milch zur Zeit ta in Tasse 2 kommt
+  Milch  5.00 °C -> 0:43.01  5:42.24  10:41.49  15:40.74  20:39.99  22.92:39.56  25:39.25  30:38.51  35:37.78  40:37.05  45:36.31
+       kaeltester Fall bei ta = 45 min (36.31 °C), Kaffee dann 51.51 °C
+  Milch 20.00 °C -> 0:46.18  5:45.58  10:44.99  15:44.41  20:43.85  22.92:43.52  25:43.29  30:42.76  35:42.23  40:41.72  45:41.21
+       kaeltester Fall bei ta = 45 min (41.21 °C), Kaffee dann 51.51 °C
+  Milch 63.22 °C -> 0:55.34  5:55.19  10:55.07  15:54.99  20:54.95  22.92:54.94  25:54.94  30:54.98  35:55.06  40:55.18  45:55.34
+       kaeltester Fall bei ta = 22.92 min (54.94 °C), Kaffee dann 63.22 °C
+  Milch 70.00 °C -> 0:56.78  5:56.69  10:56.65  15:56.65  20:56.69  22.92:56.73  25:56.77  30:56.90  35:57.07  40:57.29  45:57.55
+       kaeltester Fall bei ta = 15 min (56.65 °C), Kaffee dann 68.41 °C
+  Milch 85.00 °C -> 0:59.95  5:60.03  10:60.15  15:60.32  20:60.54  22.92:60.69  25:60.81  30:61.14  35:61.52  40:61.96  45:62.46
+       kaeltester Fall bei ta = 0 min (59.95 °C), Kaffee dann 80.00 °C
+  Minimum bei Kipp-Milch: ta = 22.92 min, T_end = 54.94 °C, Endpunkte 55.340 / 55.340 °C
+  Vorzeichenregel dT_end/dta ~ (Milch - Kaffee jetzt): bestaetigt
+
+C) Tassenwaermer
+  QW fuer 50 °C Endwert: 5.9816 W; T_inf = thU + QW/kA = 50.00
+  gleicher Waermer, kA halb: T_inf = 80.00 °C; tau = 207.6 min (statt 103.8)
+  gleicher Waermer, doppelte Fuellung (gleiches kA): T_inf = 50.00 °C; tau = 207.6 min
+  gleicher Waermer, Raum 15 °C: T_inf = 45.00 °C
+  th_w60 (45 min auf dem Waermer) aus werte: 53.55903551615758

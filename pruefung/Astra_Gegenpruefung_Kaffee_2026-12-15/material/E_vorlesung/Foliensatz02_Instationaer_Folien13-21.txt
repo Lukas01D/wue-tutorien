@@ -1,0 +1,137 @@
+Foliensatz 02 „Wärmeleitung“ (Riese, SoSe 2026), Folien 13 bis 21 (instationäre Wärmeleitung, Biot-Zahl, Energiebilanz), Text aus dem PDF mit gestauchtem Leerraum. Hinweis: „ሶ“ hinter einem Zeichen steht für den Punkt darüber (zeitliche Ableitung, z. B. 𝑄ሶ = Q̇), „Ԧ“ für einen Vektorpfeil.
+
+--- Folie 13 ---
+Instationäre Wärmeleitung am Beispiel Kartoffeln kochen
+ 𝑇Wasser ≈ 101 °C
+Wärmeübertragung | SoSe 2026 13
+
+--- Folie 14 ---
+Instationäre Wärmeleitung – Änderung der inneren Energie
+ 𝑇 − 𝑇∞ 𝑠
+ 𝑇𝑡=0 − 𝑇∞
+ 1 𝑇𝑡=0 𝑥 = 𝑇∞ = const.
+ 𝑞ሶ 𝑡 = 𝛼 ∙ (𝑇W 𝑡 − 𝑇∞ )
+ 𝑇𝑡=𝑡1 𝑥 ; 𝑡1 > 0
+ 𝑇W (𝑡) Wandtemperatur ist eine Funktion der Zeit 𝑡
+ 0 𝑥
+ 𝑇𝑡=𝑡2 𝑥 ; 𝑡2 > 𝑡1
+Wärmeübertragung | SoSe 2026 14
+
+--- Folie 15 ---
+Instationäre Wärmeleitung – Biot-Zahl (𝐵𝑖)
+ Energiebilanz an der Stelle 𝑥 = 𝐿:
+ Temperatur 𝑇
+ 𝑞ሶ Leitung = 𝑞ሶ Konvektion
+ 𝑞ሶ Leitung 𝜆∙𝐴
+ ∙ 𝑇1 − 𝑇2 = 𝛼 ∙ 𝐴 ∙ (𝑇2 − 𝑇∞ )
+ 𝑞ሶ Konvektion 𝐿
+ 𝑇1 Die Gleichung lässt sich wie folgt umstellen:
+ 𝑇2 𝐿
+ 𝑇1 − 𝑇2 𝑅Leitung 𝐿∙𝛼
+ = 𝜆∙𝐴 = = ≡ 𝐵𝑖
+ 𝑇2 − 𝑇∞ 𝛼 ∙ 𝐴 𝑅Konvektion 𝜆
+ 𝑇∞
+ 𝑅 thermischer Widerstand des WÜ-Mechanismus
+ 𝑥 𝐿 im Allgemeinen die charakteristische Länge
+ 𝑥=𝐿
+Wärmeübertragung | SoSe 2026 15
+
+--- Folie 16 ---
+Instationäre Wärmeleitung – Bedeutung der Biot-Zahl (𝐵𝑖)
+ 1
+ 𝑇 − 𝑇∞
+ 𝑇𝑡=0 − 𝑇∞
+ Fall 1: sehr kleine Biot-Zahlen (𝑩𝒊 ≪ 𝟏)
+ ▪ Wärmeübertragung innerhalb des Körpers (Leitung) ist viel schneller als
+ 𝑇𝑡=0 𝑥 = const.
+ die Wärmeübertragung von der Oberfläche des Körpers an das ruhende
+ Medium (Konvektion)
+ 𝑡
+ ▪ Es gibt nur geringe Temperaturgradienten innerhalb des Körpers. Die
+ Temperaturänderung erfolgt im Wesentlichen gleichmäßig im gesamten
+ Körper.
+ ▪ In der Regel kann das Problem in der Dimension reduziert werden, da die
+ Temperaturverteilung innerhalb des Körpers vernachlässigt werden kann.
+ ▪ Gültig bei dünnen Strukturen mit hoher Wärmeleitfähigkeit (z.B. Drähte)
+ 𝑥=𝐿
+ 𝑥=0
+Wärmeübertragung | SoSe 2026 16
+
+--- Folie 17 ---
+Instationäre Wärmeleitung – Bedeutung der Biot-Zahl (𝐵𝑖)
+ 𝑇 − 𝑇∞
+ 𝑇𝑡=0 − 𝑇∞
+ Fall 2: 𝑩𝒊 ≈ 𝟏 (Gleichgewicht zwischen Leitung und Konvektion)
+ ▪ Die Wärmeübertragung innerhalb des Körpers und die
+ 𝑇𝑡=0 𝑥 = const.
+ Wärmeübertragung an die Oberfläche sind in etwa gleichwertig. Beide
+ Mechanismen spielen eine wichtige Rolle.
+ 𝑡
+ ▪ Es gibt signifikante Temperaturgradienten innerhalb des Körpers. Die
+ Temperatur ist nicht mehr gleichmäßig verteilt. Die Temperatur ist in der
+ Nähe der Oberfläche kühler (oder wärmer) als im Inneren.
+ ▪ Benötigt in der Regel eine genauere Analyse (z.B. Lösung der
+ Wärmeleitungsgleichung mit Randbedingungen)
+ ▪ Gültig für viele praktische Fälle, bei denen die Größe und die
+ Materialeigenschaften so sind, dass die Wärmeübertragung nicht
+ 𝑥=𝐿
+ eindeutig durch einen der beiden Mechanismen dominiert wird.
+ 𝑥=0
+Wärmeübertragung | SoSe 2026 17
+
+--- Folie 18 ---
+Instationäre Wärmeleitung – Bedeutung der Biot-Zahl (𝐵𝑖)
+ 𝑇 − 𝑇∞
+ 𝑇𝑡=0 − 𝑇∞
+ Fall 3: sehr große Biot-Zahlen (𝑩𝒊 ≫ 𝟏)
+ ▪ Die Wärmeübertragung von der Oberfläche des Körpers an das ruhende
+ 𝑇𝑡=0 𝑥 = const.
+ Medium (Konvektion) ist viel schneller als die Wärmeübertragung
+ innerhalb des Körpers (Leitung). Die Oberfläche des Körpers erreicht
+ 𝑡
+ schnell die Temperatur des ruhenden Mediums, während das Innere des
+ Körpers langsam aufheizt oder abkühlt.
+ ▪ Es gibt sehr steile Temperaturgradienten in der Nähe der Oberfläche. Die
+ Oberfläche ist nahezu isotherm (konstante Temperatur), während das
+ Innere des Körpers stark von der Oberflächentemperatur abweicht.
+ ▪ Temperatur der Oberfläche ist der limitierende Faktor für die
+ Wärmeübertragung
+ 𝑥=𝐿
+ ▪ Gültig für Große, schlecht leitende Körper (z.B. Holz, Kunststoffe).
+ 𝑥=0
+Wärmeübertragung | SoSe 2026 18
+
+--- Folie 19 ---
+Instationäre Wärmeleitung – Bedeutung der Biot-Zahl (𝐵𝑖)
+ 1 2 3
+ 𝑇 − 𝑇∞ 𝑇 − 𝑇∞ 𝑇 − 𝑇∞
+ 𝑇𝑡=0 − 𝑇∞ 𝑇𝑡=0 − 𝑇∞ 𝑇𝑡=0 − 𝑇∞
+ 𝐵𝑖 ≪ 1
+ 𝑇𝑡=0 𝑥 = const. 𝑇𝑡=0 𝑥 = const. 𝑇𝑡=0 𝑥 = const. 1
+ 𝑇 ≈ 𝑇(𝑡)
+ 𝑡
+ 2
+ 𝐵𝑖 ≈ 1
+ 𝑇 ≈ 𝑇(𝑡, 𝑥)
+ 3 𝐵𝑖 ≫ 1
+ 𝑇 ≈ 𝑇(𝑡, 𝑥)
+ 𝑥=𝐿 𝑥=𝐿 𝑥=𝐿
+ 𝑥=0 𝑥=0 𝑥=0
+Wärmeübertragung | SoSe 2026 19
+
+--- Folie 20 ---
+Instationäre Wärmeleitung – Bedeutung der charakteristischen Länge 𝐿
+ Charakteristische Länge 𝐿 = ℎPizza Charakteristische Länge 𝐿 = 𝑑Spargel
+ Wärme nimmt den kürzesten verfügbaren Weg!
+Wärmeübertragung | SoSe 2026 20
+
+--- Folie 21 ---
+Energiebilanz für ruhende Medien
+ Kontrollvolumen (KV): raumfestes Gebiet, dass masse-
+ und energiedurchlässig ist
+ Oberfläche des Kontrollvolumens (KA)
+ Ein Kontrollvolumen ist immer von einer
+ geschlossenen Oberfläche umgeben!
+ Die relevante Fläche der Wärmeübertragung
+ ist i. d. R. ein Teil der gesamten Oberfläche KA
+Wärmeübertragung | SoSe 2026 21

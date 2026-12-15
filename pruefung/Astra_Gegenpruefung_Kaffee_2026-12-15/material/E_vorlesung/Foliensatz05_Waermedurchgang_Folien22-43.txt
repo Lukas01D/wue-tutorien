@@ -1,0 +1,363 @@
+Foliensatz 05 „Bilanzierung und Wärmedurchgang“ (Riese, SoSe 2026), Folien 22 bis 43 (Wärmedurchgang), Text aus dem PDF mit gestauchtem Leerraum. Hinweis: „ሶ“ hinter einem Zeichen steht für den Punkt darüber (zeitliche Ableitung, z. B. 𝑄ሶ = Q̇), „Ԧ“ für einen Vektorpfeil.
+
+--- Folie 22 ---
+Kombination von Wärmeleitung und Konvektion = Wärmedurchgang
+ Wärmedurchgang
+ engl.: overall heat transfer
+Wärmeleitung Wärmeübergang Wärmedurchgang
+ Wärmetransport vom
+ 𝑇 Kernströmungsbereich eines
+ Fluids durch eine (Trenn-) Wand
+ 𝑇
+ 𝑇 oder eine Phasengrenzfläche in
+ 𝑄ሶ 𝑄ሶ 𝑄ሶ den Kernströmungsbereich des
+ zweiten Fluids
+ → Kombination von Wärme-
+ leitung und Wärmeübergang
+Wärmeübertragung | SoSe 2026 22
+
+--- Folie 23 ---
+Das Konzept der thermischen Widerstände
+Wärmetransportvorgänge können durch die elektrische Analogie vereinfacht dargestellt werden.
+Einem infolge einer Temperaturdifferenz (𝑇1 − 𝑇2 ) fließenden Wärmestrom 𝑄ሶ kann unabhängig vom
+Wärmetransportmechanismus (Konvektion, Wärmeleitung) ein thermischer Widerstand 𝑹𝐭𝐡 zugeordnet
+werden.
+ ohmscher Widerstand thermischer Widerstand
+ 𝐼 𝑄ሶ
+ 𝑈1 𝑈2 𝑈2 − 𝑈1 𝑈1 − 𝑈2 𝑇1 𝑇2 𝑇2 − 𝑇1 𝑇1 − 𝑇2
+ 𝑅el 𝑅el = = 𝑅th 𝑅th = =
+ −𝐼 𝐼 −𝑄 ሶ 𝑄ሶ
+ Wärmeübertragung | SoSe 2026 23
+
+--- Folie 24 ---
+Reihenschaltung thermischer Widerstände
+ 𝑄ሶ 𝑄ሶ 𝑄ሶ
+ 𝑇1 𝑇2 𝑇3 𝑇𝑛 𝑇𝑛+1
+ 𝑅th,1 𝑅th,2 ⋅ ⋅ ⋅ 𝑅th,𝑛
+Bei der Reihenschaltung fließt durch alle thermischen Widerstände derselbe Wärmestrom:
+ 𝑇1 − 𝑇2 𝑇2 − 𝑇3 𝑇𝑛 − 𝑇𝑛+1 𝑇1 − 𝑇𝑛+1
+ 𝑄ሶ = = = =
+ 𝑅th,1 𝑅th,2 𝑅th,𝑛 𝑅th,ges
+Der thermische Gesamtwiderstand ergibt sich, analog zum elektrischen Widerstand, aus der Addition der
+einzelnen thermischen Widerstände:
+ 𝑛
+ 𝑅th,ges = ෍ 𝑅th,𝑗 = 𝑅th,1 + 𝑅th,2 + ⋯ + 𝑅th,𝑛
+ 𝑗=1
+ Wärmeübertragung | SoSe 2026 24
+
+--- Folie 25 ---
+Reihenschaltung thermischer Widerstände – Beispiel
+ 𝑄ሶ 𝑄ሶ 𝑄ሶ
+ 𝑇1 𝑇2 𝑇3 𝑇𝑛 𝑇𝑛+1
+ 𝑅th,1 𝑅th,2 ⋅ ⋅ ⋅ 𝑅th,𝑛
+ 𝑠1 , 𝜆1 𝑠3 , 𝜆3
+ 𝑠2 , 𝜆2
+𝐴1 = 𝐴2 = 𝐴3
+ 𝑄ሶ
+ Wärmeübertragung | SoSe 2026 25
+
+--- Folie 26 ---
+Parallelschaltung thermischer Widerstände
+ 𝑄ሶ 1 Bei der Parallelschaltung addieren sich die durch jeden Widerstand
+ fließenden Wärmeströme zum Gesamtwärmestrom:
+ 𝑅𝑡ℎ,1
+ 𝑛
+ 𝑇1 − 𝑇2
+ 𝑄ሶ 2 𝑄ሶ = ෍ 𝑄ሶ 𝑗 = 𝑄ሶ 1 + 𝑄ሶ 2 + ⋯ + 𝑄ሶ 𝑛 =
+ 𝑅th,ges
+ 𝑗=1
+𝑇1 𝑅𝑡ℎ,2 𝑇2
+ Der thermische Gesamtwiderstand ergibt sich, erneut in Analogie zum
+ elektrischen Widerstand, aus dem Kehrwert der Addition der Kehrwerte der
+ ⋅ ⋅ ⋅
+ ⋅ ⋅ ⋅
+ einzelnen thermischen Widerstände:
+ 𝑄ሶ 𝑛 𝑛
+ 1 1 1 1 1
+ =෍ = + + ⋯+
+ 𝑅𝑡ℎ,𝑛 𝑅th,ges 𝑅th,𝑗 𝑅th,1 𝑅th,2 𝑅th,𝑛
+ 𝑗=1
+ Wärmeübertragung | SoSe 2026 26
+
+--- Folie 27 ---
+Parallelschaltung thermischer Widerstände – Beispiel
+ 𝑄ሶ 1
+ 𝑅𝑡ℎ,1
+ 𝐴3 , 𝜆3
+ 𝑄ሶ 2
+𝑇1 𝑅𝑡ℎ,2 𝑇2 𝐴2 , 𝜆 2
+ ⋅ ⋅ ⋅
+ ⋅ ⋅ ⋅
+ 𝐴1 , 𝜆1
+ 𝑄ሶ 𝑛
+ 𝑄ሶ
+ 𝑅𝑡ℎ,𝑛
+ 𝑠 = konst.
+ Wärmeübertragung | SoSe 2026 27
+
+--- Folie 28 ---
+Berechnung thermischer Widerstände
+thermischer Widerstand
+ 𝑄ሶ
+ 𝑇1 𝑇2 𝑇2 − 𝑇1 𝑇1 − 𝑇2
+ 𝑅th 𝑅th = =
+ −𝑄ሶ 𝑄ሶ
+Die Berechnung des thermischen Widerstands basiert auf:
+▪ Ableiten der konkreten Wärmeübergangssituation → Welche Mechanismen müssen berücksichtigt werden
+ und welche können vernachlässigt werden?
+▪ Anwenden der Gesetzmäßigkeiten (Fourier‘sches Gesetz, Newton‘sches Abkühlungsgesetz) auf die konkrete
+ Geometrie → welche charakteristischen Längen und Temperaturdifferenzen sind zu berücksichtigen?
+▪ Beschreibung des thermischen Widerstands entsprechend der vorliegenden Situation mit Hilfe der oben
+ stehenden Formel.
+ Wärmeübertragung | SoSe 2026 28
+
+--- Folie 29 ---
+Wärmedurchgangskoeffizient
+ Der Wärmestrom infolge des Wärmedurchgangs von Fluid 1 (𝑇∞1 )
+ an Fluid 2 (𝑇∞2 ) durch eine Wand mit lässt sich mithilfe des
+ Wärmedurchgangskoeffizienten 𝒌 wie folgt beschreiben:
+ 2 𝑇∞1 − 𝑇∞2
+𝑇∞1 𝑄ሶ = −𝑘 ∙ 𝐴 ∙ 𝑇∞2 − 𝑇∞1 = 𝑘 ∙ 𝐴 ∙ 𝑇∞1 − 𝑇∞2 =
+ 𝑅th,ges
+ 1 𝑇∞2 Gemäß der Reihenschaltung der Mechanismen gilt für den
+𝑄ሶ
+ Gesamtwiderstand (𝑅th,ges ):
+ 1 1 1
+ 𝑅th,ges = + +
+ Konvektion 1 Leitung 1 → 2 Konvektion 2
+Wärmeübertragung | SoSe 2026 29
+
+--- Folie 30 ---
+Wärmedurchgangskoeffizient
+ 𝑇∞1 − 𝑇∞2 𝑇∞1 − 𝑇𝑊1 𝑇𝑊1 − 𝑇𝑊2 𝑇𝑊2 − 𝑇∞2
+ 𝑄ሶ = = + +
+ 𝑅th,ges 𝑅th,konv,1 𝑅th,Leitung 𝑅th,konv,2
+ 2 Herleitung der einzelnen Widerstände für die idealisierten
+𝑇∞1
+ Geometrien und stationäre Zustände:
+ 𝑇𝑊1 𝑇𝑊2
+ 1 𝑇∞2 ▪ Ebene Platte (eindimensionale Wand)
+𝑄ሶ
+ ▪ Zylinder
+ ▪ Kugel
+Wärmeübertragung | SoSe 2026 30
+
+--- Folie 31 ---
+Wärmedurchgangskoeffizient am Beispiel der eindimensionalen Wand
+ 𝐿
+ Herleitung des thermischen Widerstands für die Wärmeleitung
+ 2
+𝑇∞1 durch eine ebene Wand der Dicke 𝐿:
+ 𝑇𝑊1 𝑇𝑊2 Stationäre Wärmebilanz: 𝑄ሶ 𝑥 = 𝑄ሶ 𝑥+𝑑𝑥
+ 1 𝑇∞2 𝑑𝑄ሶ
+𝑄ሶ Taylorreihen-Entwicklung: 𝑑𝑥
+ =0
+ 𝑑𝑇
+ Berücksichtigung Fourier‘sches Gesetz 𝑄ሶ = −λ𝐴 𝑑𝑥
+ 𝑑 𝑑𝑇
+ → −λ𝐴 𝑑𝑥 = 0
+ 𝑑𝑥
+ 𝑇𝑊1 𝑄ሶ 𝑥
+ 𝑄ሶ 𝑥+𝑑𝑥 𝑑2 𝑇
+ Für konstante Wärmeleitfähigkeit λ =0
+ 𝑑𝑥 2
+ 𝑇𝑊2
+ → Partielle Differentialgleichung 2. Ordnung → es werden 2
+ 𝑑𝑥 Randbedingungen zur Lösung benötigt:
+ 𝑇 𝑥 = 0 = 𝑇𝑊1 𝑇 𝑥 = 𝐿 = 𝑇𝑊2
+Wärmeübertragung | SoSe 2026 31
+
+--- Folie 32 ---
+Wärmedurchgangskoeffizient am Beispiel der eindimensionalen Wand
+ 𝐿
+ Die stationäre Wärmebilanz für konstante Wärmeleitfähigkeiten kann auch
+ 2 wie folgt geschrieben werden:
+𝑇∞1
+ 𝑇𝑊1 𝑇𝑊2 𝑑2𝑇 𝑑𝑇
+ = 𝑑 =0
+ 𝑑𝑥 2 𝑑𝑥
+ 1 𝑇∞2
+𝑄ሶ Lösung durch Trennung der Variablen und direkte Integration:
+ 𝑑𝑇 𝑑𝑇
+ න𝑑 = න0 → = 𝐶1
+ 𝑑𝑥 𝑑𝑥
+ 𝑇𝑊1 𝑄ሶ 𝑥 Erneute Trennung und direkte Integration:
+ 𝑄ሶ 𝑥+𝑑𝑥
+ 𝑇𝑊2 න 𝑑𝑇 = න 𝐶1 𝑑𝑥 → 𝑇 = 𝐶1 𝑥 + 𝐶2
+ 𝑑𝑥 → Temperaturprofil in der ebenen, eindimensionalen Wand ist linear!
+Wärmeübertragung | SoSe 2026 32
+
+--- Folie 33 ---
+Wärmedurchgangskoeffizient am Beispiel der eindimensionalen Wand
+ 𝐿
+ Bestimmung der Integrationskonstanten zur Beschreibung des
+ 2 Temperaturverlaufs nach
+𝑇∞1
+ 𝑇𝑊2
+ 𝑇 = 𝐶1 𝑥 + 𝐶2
+ 𝑇𝑊1
+ → Die Gleichung muss die Randbedingungen erfüllen:
+ 1 𝑇∞2
+𝑄ሶ 𝑇𝑊1 = 𝐶1 0 + 𝐶2
+ 𝑇𝑊2 = 𝐶1 𝐿 + 𝐶2
+ → Konstanten 𝐶1 und 𝐶2 bestimmen und in obige Gleichung einsetzen:
+ 𝑇𝑊1 𝑄ሶ 𝑥 𝑇𝑊1 − 𝑇𝑊2
+ 𝑄ሶ 𝑥+𝑑𝑥 𝑇= 𝑥 + 𝑇𝑊1
+ 𝐿
+ 𝑇𝑊2 → Einsetzen in das Fourier‘sche Gesetz:
+ 𝑑𝑥 𝑑𝑇 λ𝐴
+ 𝑄ሶ = −λ𝐴 = (𝑇 − 𝑇𝑊2 )
+ 𝑑𝑥 𝐿 𝑊1
+Wärmeübertragung | SoSe 2026 33
+
+--- Folie 34 ---
+Wärmedurchgangskoeffizient am Beispiel der eindimensionalen Wand
+ 𝑇∞1 − 𝑇∞2 𝑇∞1 − 𝑇𝑊1 𝑇𝑊1 − 𝑇𝑊2 𝑇𝑊2 − 𝑇∞2
+ 𝐿 𝑄ሶ = = + +
+ 𝑅th,ges 𝑅th,konv,1 𝑅th,Leitung 𝑅th,konv,2
+ 2 Beschreibung des thermischen Widerstands für die Wärmeleitung
+𝑇∞1
+ durch eine eindimensionale Wand:
+ 𝑇𝑊1 𝑇𝑊2
+ 𝑇𝑊1 − 𝑇𝑊2 𝐿
+ 1 𝑇∞2 𝑄ሶ = = 𝑇𝑊1 − 𝑇𝑊2
+𝑄ሶ
+ 𝑅th,Leitung 𝜆∙𝐴
+Wärmeübertragung | SoSe 2026 34
+
+--- Folie 35 ---
+Wärmedurchgangskoeffizient am Beispiel der eindimensionalen Wand
+ 𝑇∞1 − 𝑇∞2 𝑇∞1 − 𝑇𝑊1 𝑇𝑊1 − 𝑇𝑊2 𝑇𝑊2 − 𝑇∞2
+ 𝐿 𝑄ሶ = = + +
+ 𝑅th,ges 𝑅th,konv,1 𝑅th,Leitung 𝑅th,konv,2
+ 2 Analoges Vorgehen für die Konvektion über das Newton‘sche
+𝑇∞1
+ Abkühlungsgesetz:
+ 𝑇𝑊1 𝑇𝑊2
+ 𝑇∞1 − 𝑇𝑊1 1
+ 1 𝑇∞2 𝑄ሶ = = 𝑇∞1 − 𝑇𝑊1
+𝑄ሶ
+ 𝑅th,konv,1 𝛼1 ∙ 𝐴
+ und
+ 𝑇𝑊2 − 𝑇∞2 1
+ 𝑄ሶ = = 𝑇 − 𝑇∞2
+ 𝑅th,konv,2 𝛼2 ∙ 𝐴 𝑊2
+Wärmeübertragung | SoSe 2026 35
+
+--- Folie 36 ---
+Wärmedurchgangskoeffizient am Beispiel der eindimensionalen Wand
+ 1 1 𝐿 1
+ 𝐿 𝑅th,ges = = + +
+ 𝑘 ∙ 𝐴 𝛼1 ∙ 𝐴 𝜆 ∙ 𝐴 𝛼2 ∙ 𝐴
+ 2 Für eine konstante Bezugsfläche des Wärmedurchgangs 𝐴 gilt:
+𝑇∞1
+ 1 1 𝐿 1
+ 𝑇𝑊1 𝑇𝑊2 = + +
+ 𝑘 𝛼1 𝜆 𝛼2
+ 1 𝑇∞2
+𝑄ሶ Konvektiver
+ Wärmeübergang
+ Konvektiver von der Wand an
+ Wärmeübergang Wärmeleitung das Fluid 2
+ von Fluid 1 an durch die ebene
+ die Wand Wand
+Wärmeübertragung | SoSe 2026 36
+
+--- Folie 37 ---
+Wärmedurchgangskoeffizient am Beispiel eines durchströmten Rohres
+ Bilanzraum für die Beschreibung der Wärmeleitung:
+ 𝐿
+ 𝑟a
+ 𝑟i
+ 𝑟a 𝑟i
+ 𝑇𝑊1
+𝜆
+ 𝑄ሶ 𝑟
+ 𝑇𝑊2
+ 𝑄ሶ 𝑟+𝑑𝑟
+Wärmeübertragung | SoSe 2026 37
+
+--- Folie 38 ---
+Wärmedurchgangskoeffizient am Beispiel eines durchströmten Rohres
+ Stationäre Wärmebilanz: 𝑄ሶ 𝑟 = 𝑄ሶ 𝑟+𝑑𝑟
+ 𝑑 𝑑𝑇
+ Taylorreihen-Entwicklung und Fourier‘sches Gesetz: −λ𝐴 𝑑𝑟 = 0
+ 𝑑𝑟
+ Berücksichtigung der Geometrie des Zylinders: 𝐴 = 2π𝑟𝐿
+ 𝐿
+ 𝑑 𝑑𝑇
+ Vereinfachung für konst. Wärmeleitfähigkeit: r 𝑑𝑟 = 0
+ 𝑑𝑟
+ Zweifach Integration:
+ 𝑑𝑇 𝑑𝑇
+ 𝑟a 𝑟i ‫ 𝑑 ׬‬r 𝑑𝑟 = ‫ ׬‬0 → r 𝑑𝑟 = 𝐶1
+ 𝐶
+𝜆 ‫𝑟 ׬ = 𝑇𝑑 ׬‬1 𝑑𝑟 → 𝑇 = 𝐶1 ln 𝑟 + 𝐶1
+ Berücksichtigung der Randbedingungen zur Bestimmung der Konstanten
+ und einsetzen in das Fourier‘sche Gesetz:
+ 𝑇𝑊1 − 𝑇𝑊2 2π𝐿𝜆
+ 𝑄ሶ = = 𝑟 𝑇𝑊1 − 𝑇𝑊2
+ 𝑅th,Leitung ln 𝑟𝑎
+Wärmeübertragung | SoSe 2026 𝑖 38
+
+--- Folie 39 ---
+Wärmedurchgangskoeffizient am Beispiel eines durchströmten Rohres
+ Erweiterung des thermischen Widerstands um die Konvektion im (𝛼𝑖 ) und
+ um das Rohr (𝛼𝑎 )
+ 𝑟a
+ 𝐿
+ 1 1 1 ln 1
+ 𝑟i
+ 𝑅th,ges = = + +
+ 𝑘 ∙ 𝐴 2𝜋 ∙ 𝐿 𝛼i ∙ 𝑟i 𝜆 𝛼a ∙ 𝑟a
+ 𝛼i und 𝛼a → Berechnung über Korrelation für die Nusselt-Zahl
+ 𝑟a 𝑟i 𝜆 → Tabellierter Stoffwert (z. B. VDI-Wärmeatlas)
+𝜆 𝑇i
+ 𝑇a
+ Werden für zylindrische Körper Wärmedurchgangskoeffizienten 𝑘
+ angegeben, ist zu berücksichtigen, auf welchen Radius sich diese beziehen:
+ 𝑘∙𝐴 𝑘∙𝐴
+ 𝑘i = 𝑘a =
+ 2𝜋 ∙ 𝑟i ∙ 𝐿 2𝜋 ∙ 𝑟a ∙ 𝐿
+Wärmeübertragung | SoSe 2026 39
+
+--- Folie 40 ---
+Wärmedurchgangskoeffizient am Beispiel von Kugelschalen
+ Eindimensionale, stationäre Wärmeleitung in einer Kugelschale.
+ In diesem Fall gilt die folgende Form des Fourier‘schen Gesetz:
+ 𝑑𝑇
+ ሶ 2
+ 𝑄 = −𝜆 ∙ 4𝜋 ∙ 𝑟 ∙
+ 𝑑𝑟
+ 𝑟a
+ 𝑟i
+ Lösung der Gleichung nach demselben Prinzip führt zu folgender Gleichung
+ für den thermischen Widerstand:
+ 1 1
+ 1 1 1 − 1
+ 𝑟i 𝑟a
+ 𝑅th,ges = = + +
+ 𝑘 ∙ 𝐴 4𝜋 𝛼i ∙ 𝑟i2 𝜆 𝛼a ∙ 𝑟a2
+ Für die Konvektion ist die umströmte Oberfläche relevant.
+ Oberfläche einer Kugel: 4𝜋 ∙ 𝑟 2
+Wärmeübertragung | SoSe 2026 40
+
+--- Folie 41 ---
+Beispiel 6
+Ein dünnwandiges Kupferrohr mit dem Innenradius 𝑟i zum
+Transport eines Kühlmediums bei der Temperatur 𝑇i < 𝑇U soll
+isoliert werden. Gibt es eine optimale Isolationsdicke?
+ Wärmeübertragung | SoSe 2026 41
+
+--- Folie 42 ---
+Prof. Dr.-Ing.
+ Julia Riese
+ Lehrstuhlleiterin
+ Lehrstuhl für Fluidverfahrenstechnik
+Telefon +49 5251 60-2408
+ Mail julia.riese@uni-paderborn.de
+ Web www.mb.uni-paderborn.de/fluidverfahrenstechnik
+Adresse Pohlweg 55, Gebäude E, Raum E3.354
+
+--- Folie 43 ---
+
