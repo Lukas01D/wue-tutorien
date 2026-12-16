@@ -4,6 +4,23 @@
 
 **Prüfung durch Claude.** Jeden Vorschlag am Wortlaut des Blatts nachgesehen. Die Simulation mit ihrem eigenen Code nachgerechnet (`simulation/aufarbeitung/js_rechnen.js`): Ins Zahlenfeld getippte Werte werden nicht auf 0,5 °C gerundet. Milch 63,2 °C, Zugabe 45 min: Differenz 0,003 K (Anzeige 0,00); Zugabe 20 min: 0,39 K. 200 ml Milch: Vorzeichenwechsel zwischen 63,0 und 63,5 °C (Kipppunkt 63,5 °C). Astras Herleitung zum Kipppunkt (E4, P02) stimmt mit meiner überein.
 
+## Entscheidung der TL (16.12.2026)
+
+„alles wie empfohlen“:
+
+| Nr. | Entscheidung | Anmerkung |
+|:--|:--|:--|
+| D1 bis D7 | ja | fachliche Korrekturen |
+| D8 | ja, Variante B | |
+| D9 | ja | |
+| D10 | ja, Variante A | |
+| D11 bis D14 | ja | |
+| D15 | ja | ohne Astras Zusatzsätze; ein Satz für das Rechnen ohne Simulation steht in der Lösung zu g4 |
+| D16, D17 | ja | als Gesprächsimpulse in den Hinweisen TL |
+| D18 | später | erst nach dem Testlauf |
+
+Umgesetzt in der Fassung vom 16.12.2026 (`ergebnisse/kaffee/fassung_2026-12-16/`, Wortlaut in `AENDERUNGEN_2026-12-16.md`).
+
 ## Fachliche Korrekturen (eindeutig, ich empfehle sie ohne Variante)
 
 | Nr. | Stelle | Befund (Astra) | geprüft | Änderung |
