@@ -1,0 +1,20 @@
+Tutorium 5, Kaffee mit Milch: Endfassung vom 12.11.2026 (freigegeben von der Tutoriumsleitung)
+
+Inhalt
+  Kaffee_T5_Aufgabe (PDF, Word)                  Blatt für die Studierenden, 8 Seiten
+  Kaffee_T5_Aufgabe_mit_Ergebnissen (PDF, Word)  Blatt mit Ergebnissen zur Selbstkontrolle, 8 Seiten
+  Kaffee_T5_Loesung (PDF, Word)                  Lösung, 22 Seiten
+  Kaffee_T5_Hinweise_TL (PDF, Word)              Hinweise für die Tutoriumsleitung, 10 Seiten
+  Kaffee_T5_Messplan_Januar (PDF, Word)          eigene Messung im Januar, 5 Seiten
+  QR_Kaffee_Simulation.png                       QR-Code der Simulation (für Folie oder Tafel)
+  Entscheidungsprotokoll_Kaffee.md               alle Entscheidungen R01 bis R26 mit Begründung
+
+Stand der Aufgabe
+  200 ml Kaffee mit 80 °C, 100 ml kalte Milch mit 5 °C, Tasse 2 bekommt die Milch nach 45 min.
+  Ergebnis: Tasse 1 43,01 °C, Tasse 2 36,31 °C, Unterschied 6,69 K.
+  kA 0,1994 W/K aus 72 °C nach 10 min ist vorläufig; die eigene Messung im Januar ersetzt den Wert.
+  Experiment: Thermometer im Deckel, Filzuntersetzer, ablesen alle 5 Minuten.
+
+Simulation
+  https://waermeuebertragung-kaffee.qarri196.chatgpt.site/ (schlanke Seite, Sites-Version 5 vom 12.11.2026)
+  Quellen und Bau im Repository Lukas01D/wue-tutorien, Ordner simulation/minimal.
