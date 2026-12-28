@@ -157,13 +157,14 @@ const axe = async p => {
   });
 
   // Kasten bleibt am Handy oben (E1): Differenz und jeder Regler zugleich im Bild, Fokus nie unter dem Kasten, am Laptop unverändert
-  const kasten_oben = Promise.all([[390, 664], [390, 844], [844, 390], [1366, 768]].map(([w, h]) => seite({ viewport: { width: w, height: h }, name: w + ' × ' + h + ': ' }, async p => {
+  const kasten_oben = Promise.all([[320, 568], [390, 664], [390, 844], [844, 390], [932, 430], [320, 180], [1366, 768]].map(([w, h]) => seite({ viewport: { width: w, height: h }, name: w + ' × ' + h + ': ' }, async p => {
     const n = w + ' × ' + h + ': ';
-    if (w > 899) { pruefe(n + 'Kasten am Laptop unverändert', (await p.$eval('#kern', k => getComputedStyle(k).position)) === 'static'); return; }
+    const zurueck = async () => { await p.focus('#rf-CT'); let zahl = 0; for (let i = 0; i < 40; i++) { await p.keyboard.press('Shift+Tab'); zahl += await p.evaluate(() => { const a = document.activeElement, r = a.getBoundingClientRect(), k = document.getElementById('kern').getBoundingClientRect(); return a.closest('.regler') && r.top < k.bottom - 2 && r.bottom > k.top + 2 ? 1 : 0; }); } return zahl; };
+    if (h <= 300) { pruefe(n + 'sehr niedriges Fenster (400 % Zoom): Kasten steht nicht fest, Fokus frei', (await p.$eval('#kern', k => getComputedStyle(k).position)) === 'static' && (await zurueck()) === 0); return; }
+    if (w > 1023) { pruefe(n + 'Kasten am Laptop unverändert', (await p.$eval('#kern', k => getComputedStyle(k).position)) === 'static'); return; }
     const weg = await p.evaluate(async () => { const l = []; for (const r of document.querySelectorAll('.regler')) { r.scrollIntoView({ block: 'center' }); await new Promise(f => requestAnimationFrame(f)); const w = document.getElementById('wd').getBoundingClientRect(), q = r.querySelector('input[type=range]').getBoundingClientRect(), k = document.getElementById('kern').getBoundingClientRect(); if (!(w.top >= 0 && w.bottom <= innerHeight && q.top >= k.bottom - 1 && q.bottom <= innerHeight)) l.push(r.dataset.r); } return l; });
     pruefe(n + 'Temperaturdifferenz bei allen zehn Reglern im Bild', weg.length === 0, weg.join(', '));
-    await p.focus('#rf-CT'); let verdeckt = 0;
-    for (let i = 0; i < 40; i++) { await p.keyboard.press('Shift+Tab'); verdeckt += await p.evaluate(() => { const a = document.activeElement, r = a.getBoundingClientRect(), k = document.getElementById('kern').getBoundingClientRect(); return a.closest('.regler') && r.top < k.bottom - 2 && r.bottom > k.top + 2 ? 1 : 0; }); }
+    const verdeckt = await zurueck();
     pruefe(n + 'Fokus beim Zurücktabben nie unter dem Kasten (WCAG 2.4.11)', verdeckt === 0, verdeckt);
   })));
 

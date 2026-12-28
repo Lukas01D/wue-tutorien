@@ -130,6 +130,7 @@ const zahlen = s => (s.match(/−?\d+,\d+/g) || []).map(z => Number(z.replace('�
       await p.mouse.move(f.x + f.width - 1, f.y + f.height / 2); await p.mouse.down(); await p.mouse.move(f.x + f.width - 15, f.y + f.height / 2, { steps: 4 }); await p.mouse.up(); await p.keyboard.type('5'); await p.keyboard.press('Enter');
       pruefe(n + 'Zahlenfeld: eigene Markierung mit der Maus bleibt (80,0 wird 80,5)', (await p.$eval('#rf-thK0', e => e.value)) === '80,5', await p.$eval('#rf-thK0', e => e.value)); await standard(p);
     }
+    pruefe(n + 'Differenz an den Säulen rotorange, Seite bleibt hell', JSON.stringify(await p.evaluate(() => [[...document.querySelectorAll('#saeulen .diff-text')].every(t => getComputedStyle(t).fill === 'rgb(201, 60, 12)'), getComputedStyle(document.documentElement).colorScheme.includes('only')])) === '[true,true]');
     // kA-Schieber mit den Pfeiltasten: kein Hängenbleiben bei kleinen Werten
     await p.focus('#rr-kA'); await p.keyboard.press('Home');
     for (let i = 0; i < 60; i++) await p.keyboard.press('ArrowRight');
