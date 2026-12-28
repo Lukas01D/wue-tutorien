@@ -7,7 +7,7 @@
 | Punkt | Wert |
 |:--|:--|
 | Adresse | **<https://lukas01d.github.io/kaffee-simulation/>** (der QR-Code in `simulation/qr/` enthält genau diese Adresse) |
-| Ablage der Seite | eigenes öffentliches Repository `Lukas01D/kaffee-simulation`, Zweig `gh-pages`; darin nur `index.html`, `README.md` und `.nojekyll` |
+| Ablage der Seite | eigenes öffentliches Repository `Lukas01D/kaffee-simulation`, Zweig `main`; darin nur `index.html`, `README.md` und `.nojekyll` |
 | Datei | `simulation/minimal/Kaffee_Simulation_schlank.html` aus diesem Repository, unverändert als `index.html` |
 | Fuß der Seite | „Stand 2026-12-28 · Version 97dfa904e0“ |
 | Größe und SHA-256 | 189091 Bytes, `b83f33370981e028d98330d3f88033e154dbce7c7be47204b3bf546fefa835b1` |
@@ -26,18 +26,20 @@
 Mit Claude Code: „Veröffentliche die Kaffee-Simulation auf GitHub nach simulation/VEROEFFENTLICHUNG.md.“ (Die Sitzung braucht Schreibzugriff auf `Lukas01D/kaffee-simulation`.) Ablauf:
 
 1. `python3 simulation/minimal/bauen_minimal.py --pruefen` gibt „gleich“ aus; Fuß, Größe und SHA-256 stimmen mit Abschnitt 1. Sonst abbrechen und der TL melden.
-2. Datei als `index.html` in das Seiten-Repository kopieren, committen, auf `gh-pages` pushen.
+2. Datei als `index.html` in das Seiten-Repository kopieren, committen, auf `main` pushen.
 3. Bis zu 10 Minuten warten, dann Live-Abnahme (Abschnitt 5).
 
-Ohne KI, im Browser: Repository `kaffee-simulation` auf github.com öffnen, links oben prüfen, dass der Zweig **`gh-pages`** ausgewählt ist, dann „Add file“, „Upload files“, die neue Datei mit dem Namen `index.html` hineinziehen, „Commit changes“. Nach höchstens 10 Minuten ist sie online.
+Ohne KI, im Browser: Repository `kaffee-simulation` auf github.com öffnen, „Add file“, „Upload files“, die neue Datei mit dem Namen `index.html` hineinziehen, „Commit changes“. Nach höchstens 10 Minuten ist sie online.
 
 ## 4 Einmalige Einrichtung
 
-| Schritt | Wer |
-|:--|:--|
-| Repository `kaffee-simulation` anlegen, Sichtbarkeit **Public**, leer (ohne README, `.gitignore` und Lizenz; dann wird `gh-pages` der Standardzweig) | TL (nur sie kann das) |
-| Seite auf den Zweig `gh-pages` legen | Claude |
-| Falls die Seite nach 10 Minuten nicht da ist: im Repository „Settings“, „Pages“, „Deploy from a branch“, Zweig `gh-pages`, Ordner `/ (root)`, „Save“; „Enforce HTTPS“ an | TL |
+| Schritt | Wer | Stand |
+|:--|:--|:--|
+| Öffentliches Repository anlegen | TL | erledigt am 28.12.2026, aber mit falschem Namen (ein Link ist hineingerutscht) |
+| Seite auf den Zweig `main` legen | Claude | erledigt am 28.12.2026 (Commit `5eb3c6f`), bytegleich mit dem Bau |
+| Repository in **`kaffee-simulation`** umbenennen: „Settings“, „General“, „Repository name“, „Rename“. Erst danach drucken, der Name ist Teil der Adresse im QR-Code. | TL | offen |
+| Seite freischalten: „Settings“, „Pages“, „Deploy from a branch“, Zweig `main`, Ordner `/ (root)`, „Save“ | TL | offen |
+| Live-Abnahme (Abschnitt 5) | Claude | offen |
 
 ## 5 Live-Abnahme (Claude, danach in `simulation/LIVE_ABNAHME.md`)
 

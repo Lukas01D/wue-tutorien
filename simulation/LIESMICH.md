@@ -6,7 +6,7 @@
 
 | Frage | Antwort |
 |:--|:--|
-| Adresse (V4, ab 28.12.2026) | <https://lukas01d.github.io/kaffee-simulation/>; der QR-Code in `qr/` führt dorthin. Stand 28.12.2026: Das Repository dafür ist noch nicht angelegt, die Adresse öffnet sich noch nicht. |
+| Adresse (V4, ab 28.12.2026) | <https://lukas01d.github.io/kaffee-simulation/>; der QR-Code in `qr/` führt dorthin. Stand 28.12.2026: Die Datei liegt auf GitHub; die Adresse öffnet sich, sobald das Repository umbenannt und die Seite freigeschaltet ist (`VEROEFFENTLICHUNG.md`, Abschnitt 4). |
 | Frühere Adresse | `waermeuebertragung-kaffee.qarri196.chatgpt.site` (Sites-Version 5 vom 12.11.2026, Fuß „Version b5d8b9e52e“); der QR-Code auf dem Blatt vom 16.12.2026 führt noch dorthin und wird mit dem neuen Blatt ersetzt |
 | Aktuelle Fassung | Bewegungen, fester Kasten am Handy und Fehlerbehebungen vom 28.12.2026, Fuß „Version 97dfa904e0“ (`AENDERUNG_2026-12-28.md`) |
 | Datei der Seite | `minimal/Kaffee_Simulation_schlank.html` (eine Datei, läuft auch ohne Netz) |
