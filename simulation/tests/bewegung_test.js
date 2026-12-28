@@ -157,20 +157,20 @@ const axe = async p => {
   });
 
   // Kasten bleibt am Handy oben (E1): Differenz und jeder Regler zugleich im Bild, Fokus nie unter dem Kasten, am Laptop unverändert
-  const kasten_oben = Promise.all([[320, 568], [390, 664], [390, 844], [844, 390], [932, 430], [320, 180], [1366, 768]].map(([w, h]) => seite({ viewport: { width: w, height: h }, name: w + ' × ' + h + ': ' }, async p => {
+  const kasten_oben = Promise.all([[320, 568], [350, 640], [360, 640], [480, 800], [390, 664], [390, 844], [844, 390], [932, 430], [320, 180], [1366, 768]].map(([w, h]) => seite({ viewport: { width: w, height: h }, name: w + ' × ' + h + ': ' }, async p => {
     const n = w + ' × ' + h + ': ';
     const zurueck = async () => { await p.focus('#rf-CT'); let zahl = 0; for (let i = 0; i < 40; i++) { await p.keyboard.press('Shift+Tab'); zahl += await p.evaluate(() => { const a = document.activeElement, r = a.getBoundingClientRect(), k = document.getElementById('kern').getBoundingClientRect(); return a.closest('.regler') && r.top < k.bottom - 2 && r.bottom > k.top + 2 ? 1 : 0; }); } return zahl; };
     if (h <= 300) { pruefe(n + 'sehr niedriges Fenster (400 % Zoom): Kasten steht nicht fest, Fokus frei', (await p.$eval('#kern', k => getComputedStyle(k).position)) === 'static' && (await zurueck()) === 0); return; }
     if (w > 1023) { pruefe(n + 'Kasten am Laptop unverändert', (await p.$eval('#kern', k => getComputedStyle(k).position)) === 'static'); return; }
     const weg = await p.evaluate(async () => { const l = []; for (const r of document.querySelectorAll('.regler')) { r.scrollIntoView({ block: 'center' }); await new Promise(f => requestAnimationFrame(f)); const w = document.getElementById('wd').getBoundingClientRect(), q = r.querySelector('input[type=range]').getBoundingClientRect(), k = document.getElementById('kern').getBoundingClientRect(); if (!(w.top >= 0 && w.bottom <= innerHeight && q.top >= k.bottom - 1 && q.bottom <= innerHeight)) l.push(r.dataset.r); } return l; });
     pruefe(n + 'Temperaturdifferenz bei allen zehn Reglern im Bild', weg.length === 0, weg.join(', '));
-    const verdeckt = await zurueck();
-    pruefe(n + 'Fokus beim Zurücktabben nie unter dem Kasten (WCAG 2.4.11)', verdeckt === 0, verdeckt);
+    const verdeckt = await zurueck(); await p.click('#sprache'); const englisch = await zurueck();
+    pruefe(n + 'Fokus beim Zurücktabben nie unter dem Kasten, deutsch und englisch (WCAG 2.4.11)', verdeckt === 0 && englisch === 0, verdeckt + ' ' + englisch);
   })));
 
   // Dunkler Kontrastmodus: Diagramm und Säulen auf hellem Grund, sonst wäre Tasse 2 unsichtbar (Befund B-10)
   const kontrast = seite({ ...LAPTOP, forcedColors: 'active', colorScheme: 'dark', name: 'Kontrastmodus: ' }, async p => {
-    pruefe('Kontrastmodus dunkel: Diagramm und Säulen auf hellem Grund, Fortschritt ohne doppelte Schrift', await p.evaluate(() => ['dia', 'saeulen'].every(id => getComputedStyle(document.getElementById(id)).backgroundColor === 'rgb(255, 253, 248)')) && (await p.$eval('#abspielen', k => getComputedStyle(k, '::after').display)) === 'none');
+    pruefe('Kontrastmodus dunkel: Diagramm und Säulen auf hellem Grund, Fortschritt ohne doppelte Schrift', await p.evaluate(() => ['dia', 'saeulen'].every(id => (h => 'rgb(' + [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)).join(', ') + ')')(getComputedStyle(document.documentElement).getPropertyValue('--karte').trim()) === getComputedStyle(document.getElementById(id)).backgroundColor)) && (await p.$eval('#abspielen', k => getComputedStyle(k, '::after').display)) === 'none');
   });
 
   const schalter = (o, n) => seite({ ...o, name: n }, async p => {

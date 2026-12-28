@@ -475,8 +475,14 @@
   for (const [n, an] of [["pointerdown", true], ["pointerup", false], ["pointercancel", false], ["pointerleave", false]]) $("sprache").addEventListener(n, () => $("sprache").classList.toggle("drueckt", an));
   function standardwerte() { S.e = blatt(); wunsch = { tZ: S.e.tZ, QW: S.e.QW }; gezeigt = Object.assign({}, wunsch); aktualisiere(); ansage(T("schlank_status_standard")); }
   $("knopf-blatt").addEventListener("click", standardwerte);
+  // Handy: Der Kasten steht oben fest. Beim Springen mit der Tastatur bleibt so viel Rand, wie er wirklich hoch ist (Sprache, Breite, Schriftgröße)
+  function kastenRand() {
+    const k = $("kern");
+    document.documentElement.style.scrollPaddingTop = getComputedStyle(k).position === "sticky" ? k.offsetHeight + 12 + "px" : "";
+  }
+  if (window.ResizeObserver) new ResizeObserver(kastenRand).observe($("kern"));
   let warten = 0;
-  window.addEventListener("resize", () => { cancelAnimationFrame(warten); warten = requestAnimationFrame(zeigen); });
+  window.addEventListener("resize", () => { cancelAnimationFrame(warten); warten = requestAnimationFrame(() => { kastenRand(); zeigen(); }); });
   //@@PROBE@@
   texteSetzen(); aktualisiere();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(zeigen);
