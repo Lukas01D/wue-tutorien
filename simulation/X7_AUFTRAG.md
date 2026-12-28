@@ -1,10 +1,12 @@
 # Auftrag für Codex: unabhängige Prüfung der schlanken Kaffee-Simulation (Rolle X7)
 
 > Für Codex (OpenAI). Startsatz der TL: „Prüfe die schlanke Kaffee-Simulation nach simulation/X7_AUFTRAG.md (Rolle X7).“ Geschrieben von Claude am 12.11.2026 nur mit Fakten (Ziel, Modell, Prüfwerte, Entscheidungen der TL, Abnahmekriterien), ohne eigene Bewertung. Deutsch. Keine Gedankenstriche (weder Halbgeviert- noch Geviertstrich), stattdessen Komma, Punkt, Doppelpunkt oder Klammern.
+>
+> Angepasst von Claude am 28.12.2026: neuer Zweig (er enthält den Zweig `claude/aufarbeitung-befunde` aus Pull Request #19 vollständig), Entscheidung und Kriterium zur Bewegung ergänzt. Modell und Prüfwerte sind unverändert.
 
 ## 1 Geprüfter Stand
 
-Zweig `claude/aufarbeitung-befunde` (vorher `git fetch origin claude/aufarbeitung-befunde`, dann `git checkout claude/aufarbeitung-befunde`). Notiere den Commit (`git rev-parse HEAD`) und den SHA-256 von `simulation/minimal/Kaffee_Simulation_schlank.html`; beides gehört in den Bericht. Arbeite auf einem eigenen Zweig (zum Beispiel `codex/x7-schlank`) und öffne am Ende einen Pull Request nach `main`, der nur neue Dateien enthält (Bericht und Skripte). Nichts veröffentlichen.
+Zweig `claude/kaffee-simulation-v3-qw4zb2` (vorher `git fetch origin claude/kaffee-simulation-v3-qw4zb2`, dann `git checkout claude/kaffee-simulation-v3-qw4zb2`; ist er schon gemergt, `main`). Fuß der Seite: „Stand 2026-12-28 · Version 855d1f3806“. Notiere den Commit (`git rev-parse HEAD`) und den SHA-256 von `simulation/minimal/Kaffee_Simulation_schlank.html`; beides gehört in den Bericht. Arbeite auf einem eigenen Zweig (zum Beispiel `codex/x7-schlank`) und öffne am Ende einen Pull Request nach `main`, der nur neue Dateien enthält (Bericht und Skripte). Nichts veröffentlichen.
 
 ## 2 Ziel der Seite
 
@@ -15,7 +17,8 @@ Die schlanke Seite ersetzt seit dem 12.11.2026 (Sites-Version 4 und 5) unter `wa
 - die Seite `simulation/minimal/Kaffee_Simulation_schlank.html`; die Quellen `simulation/minimal/src/`, das Bauskript `simulation/minimal/bauen_minimal.py` und was es aus `simulation/site/src/` übernimmt (`modell.js`, `stil.css`, Texte, Bausteine aus `oberflaeche.js`)
 - das Modell des Blatts `simulation/modell/kaffee_modell.py` und die Werte `simulation/modell/werte.py`
 - `simulation/minimal/LIESMICH.md`, `simulation/AENDERUNG_2026-11-11.md` (Entscheidungen der TL), `simulation/minimal/QUELLEN_Vergleichswerte.md`
-- **erst am Ende**, zum Vergleich mit deinen eigenen Prüfungen: `simulation/tests/minimal_test.js` und `simulation/aufarbeitung/` (Prüfskripte und Haltepunkt der Aufarbeitung durch Claude)
+- `simulation/AENDERUNG_2026-12-28.md`, Abschnitte 1 bis 3 (Auswahl und Verhalten der Bewegungen)
+- **erst am Ende**, zum Vergleich mit deinen eigenen Prüfungen: `simulation/tests/minimal_test.js`, `simulation/tests/bewegung_test.js` und `simulation/aufarbeitung/` (Prüfskripte und Haltepunkt der Aufarbeitung durch Claude)
 
 ## 4 Modell der schlanken Seite (Festlegung)
 
@@ -49,6 +52,7 @@ Weitere Werte (Tassenwärmer, Wärmekapazität der Tasse, $t > t_\mathrm{Z}$) re
 - Milch bis 95 °C; Regler für Kaffeemenge, Wärmekapazität der Tasse und Tassenwärmer (bis 35 W).
 - $kA$ logarithmisch; Alltagsvergleiche für $kA$ und $C_\mathrm{T}$ aus recherchierten Werten, als Band unter der Skala (Variante 3).
 - Am 12.11.2026 nach der Aufarbeitung (Wortlaut der TL: „A01 gerne beheben und wenns sinn ergibt auch gern in einem rutsch A02 bis A04 auch noch erledigen“): Grenzen des Diagramms aus allen gezeichneten Werten; Säulen mit Nulllinie, negative Wärme zeigt nach unten, darunter ein Hinweissatz.
+- Am 28.12.2026 (Wortlaut der TL: „Bau bitte diese Website-Animationsarten dort, wo es sinnvoll ist, in den aktuellsten Stand ein.“): Fortschritt im Knopf „Abspielen“, gleitende Marke im Band der Vergleiche, Strich im Sprachknopf. Die Auswahl aus sieben Arten hat Claude getroffen; „Halten“ und „Menü“ liegen als Proben in `simulation/minimal/probe/` und sind nicht Teil der Seite.
 
 ## 7 Abnahmekriterien
 
@@ -60,6 +64,8 @@ Weitere Werte (Tassenwärmer, Wärmekapazität der Tasse, $t > t_\mathrm{Z}$) re
 6. Deutsch und Englisch gleichwertig; axe-core ohne Verstoß (WCAG 2.2 A und AA); Tastatur; 390 × 844, 1366 × 768, 1280 × 720 ohne waagerechtes Scrollen, am Beamer alle Regler ohne Bildlauf.
 7. Eine Datei; keine Netzanfragen, kein Speicher; Inhaltssicherheitsrichtlinie wirksam.
 8. `python3 simulation/minimal/bauen_minimal.py --pruefen` gibt „gleich“ aus; zwei Bauten sind bytegleich.
+9. Bewegung: Beim Abspielen zeigen Knopf, Kasten, Diagramm und Säulen dieselbe Zeit; nichts springt oder rutscht; Anhalten, Weiterlaufen, Regler, „Standardwerte“ und Sprachwechsel mitten im Lauf führen zu einem stimmigen Zustand. Bei „Bewegung reduzieren“ gleitet nichts, „Abspielen“ zeigt zehn Stufen. Keine Bewegung verfälscht einen angezeigten Wert.
+10. Zahlenfelder: getippte Zwischenwerte (5,98 W; 17,4 min; 63,2 °C) bleiben genau erhalten, auch beim schnellen Tippen und nach dem Verlassen des Felds.
 
 ## 8 Prüffragen
 

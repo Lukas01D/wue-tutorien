@@ -1,5 +1,7 @@
 # Protokollnotizen zur Simulation (Entwurf, ohne Nummern)
 
+> Vermerk vom 28.12.2026 (Claude): Die Einträge enden am 06.11.2026. Für die Zeit danach sind die Belege `simulation/ENTSCHEIDUNGEN_F3.md` (08. und 09.11.), `simulation/AENDERUNG_2026-11-10.md`, `simulation/AENDERUNG_2026-11-11.md` (auch 12.11.) und `simulation/AENDERUNG_2026-12-28.md`. Der offene Punkt „Veröffentlichung zunächst nur für die TL“ ist durch Regel R1 (immer öffentlich) erledigt.
+
 > Nach `simulation/AUFTRAG_Simulation_Kaffee.md`: Parallel läuft die Kaffee-Sitzung auf `claude/kaffee-pruefung-sgvo1r` (Protokolle Version 14.1). Deshalb vergibt diese Sitzung keine Nummern; die Übernahme nach dem Merge setzt die Einträge mit Nummern ins Entscheidungs- und ins KI-Protokoll. Art: G Grundlage, K KI-Protokoll, D Entscheidung.
 
 | Art | Datum | Text |

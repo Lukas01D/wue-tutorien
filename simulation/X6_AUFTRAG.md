@@ -1,5 +1,7 @@
 # Auftrag für Codex: unabhängige Prüfung der Kaffee-Simulation Fassung 3 (Rolle X6)
 
+> Vermerk vom 28.12.2026 (Claude): **erledigt** (Bericht `simulation/X6_CODEX_PRUEFUNG.md` vom 08.11.2026, Stand bee7112). Nicht noch einmal starten: Der Zweig enthält inzwischen einen anderen Stand. Offen ist der Auftrag X7 (`simulation/X7_AUFTRAG.md`).
+
 > Für Codex (OpenAI). Startsatz der TL: „Prüfe die Kaffee-Simulation Fassung 3 nach simulation/X6_AUFTRAG.md (Rolle X6).“ Geschrieben von Claude am 08.11.2026 nur mit Fakten (Ziel, Prüfwerte, Entscheidungen der TL, Abnahmekriterien), ohne eigene Bewertung. Deutsch. Keine Gedankenstriche (weder Halbgeviert- noch Geviertstrich), stattdessen Komma, Punkt, Doppelpunkt oder Klammern.
 
 ## 1 Geprüfter Stand

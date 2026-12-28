@@ -97,7 +97,7 @@ Startsatz: „Nimm den Bau der Simulation ab nach simulation/X5_AUFTRAG.md (Roll
 Nachprüfung nach der Korrekturrunde (ergänzt am 06.11.2026): Startsatz „Prüfe die Korrekturrunde nach simulation/X5_AUFTRAG.md, Abschnitt 9 (Nachprüfung X5).“ Nur die betroffenen Punkte; Bericht `simulation/X5_CODEX_NACHPRUEFUNG.md` auf einem eigenen Zweig, kein Pull Request.
 
 
-# Siebter Auftrag: Prüfung der Simulation Fassung 3 (Rolle X6)
+# Siebter Auftrag: Prüfung der Simulation Fassung 3 (Rolle X6) (erledigt am 08.11.2026)
 
 > Ergänzt von Claude am 08.11.2026 nach dem Startprompt Fassung 3 der Tutoriumsleitung (Schritt 4); die Regeln der Abschnitte oben bleiben unverändert.
 

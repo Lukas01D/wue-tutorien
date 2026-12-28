@@ -1,5 +1,7 @@
 # Entscheidungen zur Kaffee-Simulation, Fassung 3
 
+> Vermerk vom 28.12.2026 (Claude): Die Entscheidungen zu Fassung 3 bleiben als Beleg stehen. Für die heutige schlanke Seite gelten die späteren Entscheidungen in `simulation/AENDERUNG_2026-11-10.md`, `simulation/AENDERUNG_2026-11-11.md` und `simulation/AENDERUNG_2026-12-28.md`; aufgehoben sind dort unter anderem D3 (Sperre über 30 °C), die Fragen und Aufträge und die Werte 30 ml und 60 min. Weiter gültig: G1, R1, L1, Q1.
+
 > Beleg der Lehrplanung: Die KI (Claude) schlägt vor und begründet, die Tutoriumsleitung (TL, Lukas) entscheidet. Angelegt am 08.11.2026 zum Konzeptstopp (`simulation/KONZEPT_F3.md`), wird bis zum Ende der Sitzung nachgeführt. Quellen: L1 = Dossier Tulodziecki, Herzig, Blömeke (2017), L2 = Dossier Tulodziecki, Herzig, Grafe (2019), Kennungen und Seiten wie in den Dossiers (Seiten im Buch vor einem wörtlichen Zitat prüfen); externe Quellen wie in `KONZEPT_F3.md`, Anhang D (alle selbst geöffnet am 08.11.2026). Entscheidung der TL zum Konzept am 08.11.2026 im Chat: „D1 bis D10 wie empfohlen“, dazu die Punkte T1 bis T3 unten.
 
 ## 1 Bereits entschieden (TL)

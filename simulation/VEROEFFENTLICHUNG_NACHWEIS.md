@@ -1,5 +1,7 @@
 # Veröffentlichungsnachweis der Kaffee-Simulation
 
+> **Übersicht (Claude, 28.12.2026):** Sites-Version 1 (06.11., Fassung 2), 2 (08.11., Fassung 3), 3 (10.11., Fassung 3 mit 100 ml und 45 min), 4 und **5 (12.11., schlanke Seite; heute online)**. Der in den Abschnitten zu Version 4 und 5 offene HTTP-Abgleich ist am 28.12.2026 erbracht (`simulation/LIVE_ABNAHME.md`, oben). Die Abschnitte unten sind die Nachweise von Codex in der Reihenfolge ihrer Entstehung.
+
 Stand: 06.11.2026, 20:25:25 Uhr (Europe/Berlin, CET).
 
 **Status: Öffentlich seit 06.11.2026, 20:25:25 Uhr CET, gemäß geänderter Entscheidung E2 der Tutoriumsleitung vom 06.11.2026. Die veröffentlichte Datei und Sites-Version 1 sind unverändert. Der Nachweis über Quelle, Upload und Sites-Zugangseinstellung ist durch Codex abgeschlossen. Live-Abgleich: extern durch Claude, gemäß ausdrücklicher Anweisung der Tutoriumsleitung. Codex bestätigt keine selbst gemessene Bytegleichheit der HTTP-Auslieferung.**

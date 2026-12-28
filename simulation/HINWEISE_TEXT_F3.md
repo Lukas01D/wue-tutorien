@@ -1,5 +1,7 @@
 # Text für die Hinweise zur Kaffee-Aufgabe (Fassung 3 der Seite)
 
+> Vermerk vom 28.12.2026 (Claude): **überholt, nicht mehr übernehmen.** Der Text beschreibt die frühere Seite mit vier Schritten, Aufträgen und Sperre über 30 °C. Gültig ist der Abschnitt „Simulation“ in den Hinweisen vom 16.12.2026; Ergänzungen dazu stehen in `simulation/AENDERUNG_2026-12-28.md`, Abschnitt 5.
+
 > Von Claude am 08.11.2026 für die TL. Ersetzt in `Kaffee_T5_Hinweise_TL` im Abschnitt „Simulation“ den Absatz „Stand der Seite …“ und den Satz „Bis zur Anpassung … in Arbeit.“ (H2; die TL übernimmt den Text nach dem Merge). Die Kennzeichnung der Vertiefung folgt der Entscheidung T1 der TL, der QR-Code der Entscheidung Q1.
 
 ## Ersatztext
