@@ -7,7 +7,7 @@
 | Punkt | Wert |
 |:--|:--|
 | Fassung | schlanke Seite mit den Korrekturen A-01 und A-02, den Bewegungen vom 28.12.2026, dem festen Kasten am Handy und den Fehlerbehebungen dazu (`simulation/AENDERUNG_2026-12-28.md`) |
-| Commit | der Merge-Commit auf `main`, der den Zweig `claude/kaffee-simulation-v3-qw4zb2` enthält; nie ein Arbeitszweig |
+| Commit | der Merge-Commit von **Pull Request #21** auf `main` (Zweig `claude/kaffee-simulation-v3-qw4zb2`); nie ein Arbeitszweig. Ist #21 noch nicht gemergt: abbrechen und der TL melden |
 | Datei | **`simulation/minimal/Kaffee_Simulation_schlank.html`**, nicht `simulation/site/index.html` (alte Seite mit Fragen) |
 | Fuß der Seite | „Stand 2026-12-28 · Version 2c4e56d837“ |
 | Größe und SHA-256 | 188325 Bytes, `dfd224e0d33406c03a1ac295e21cad608b065c363fbbba2fc9afcb49327bfe4d` |
