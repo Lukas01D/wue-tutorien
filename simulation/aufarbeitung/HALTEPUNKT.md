@@ -1,5 +1,7 @@
 # Aufarbeitung des Simulationscodes: Haltepunkt (12.11.2026)
 
+> Vermerk von Claude, 28.12.2026: Der Punkt „Veröffentlichung als Sites-Version 6“ ist überholt. Die Seite wird seitdem über GitHub Pages veröffentlicht (`simulation/VEROEFFENTLICHUNG.md`, Entscheidung V4 der TL); die Korrekturen von hier sind darin enthalten.
+
 > Nach `simulation/AUFTRAG_Aufarbeitung_Code.md`, Schritte 1 bis 4. Geprüfter Stand: `main` mit Merge von PR #17 (`3c2c0d2`). Am Code wurde nichts geändert; alle Prüfskripte und Ergebnisse liegen in `simulation/aufarbeitung/`. CONFIRMED heißt in dieser Sitzung selbst geprüft, INFERRED heißt aus Dokumenten geschlossen.
 >
 > **Vor Präsentation und Bericht brauche ich von der TL:** Rückmeldung zur Folienliste (Abschnitt 7) und zu den Befunden (Abschnitt 6), siehe Fragen in Abschnitt 8.

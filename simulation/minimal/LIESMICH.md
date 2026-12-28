@@ -13,7 +13,7 @@ Regler: Zeit $t$ (1 bis 180 min), Zugabe in Tasse 2 (höchstens $t$), Milchtempe
 
 Alltagsvergleiche neben $kA$ (logarithmischer Regler, 0,01 bis 1 W/K) und $C_\mathrm{T}$: Bereiche in `src/schlank.js` (Liste `VERGLEICH`), Belege in `QUELLEN_Vergleichswerte.md`, Prüfung mit `python3 simulation/minimal/vergleichswerte.py`. Beide Regler stehen unten nebeneinander, die übrigen acht darüber (breite Ansicht: vier Spalten). Darstellung der Vergleiche: `DESIGN` in `bauen_minimal.py`, gewählt ist 3 (Band) (1 Etikett in der Namenszeile, 2 kleiner Kasten mit Spanne und Beschreibung, 3 Band unter der Skala); Vorschau einer anderen Darstellung mit `--design 2 --ziel DATEI`.
 
-Entscheidung der TL vom 12.11.2026: Die schlanke Seite ersetzt unter der bisherigen Adresse die alte Seite (Auftrag für Codex oben in `simulation/VEROEFFENTLICHUNG.md`).
+Entscheidung der TL vom 12.11.2026: Die schlanke Seite ersetzt unter der bisherigen Adresse die alte Seite (damals über ChatGPT Sites). Seit 28.12.2026 wird über GitHub Pages veröffentlicht (Entscheidung V4, `simulation/VEROEFFENTLICHUNG.md`).
 
 ## Bewegung (Auftrag der TL vom 28.12.2026)
 
@@ -34,10 +34,10 @@ Beim Abspielen werden je Bild nur noch die beweglichen Teile geändert (Schleier
 
 | Schritt | Befehl | Stand 28.12.2026 |
 |:--|:--|:--|
-| Bauen | `python3 simulation/minimal/bauen_minimal.py` | 188325 Bytes |
+| Bauen | `python3 simulation/minimal/bauen_minimal.py` | 189091 Bytes |
 | Passt die Datei zum Quellstand? | `python3 simulation/minimal/bauen_minimal.py --pruefen` | „gleich“ |
-| Browsertest (Werte, Regler, Zahlenfelder, Abspielen, Englisch, axe-core, Laptop und Handy) | `node simulation/tests/minimal_test.js` | 96 von 96 |
-| Browsertest der Bewegungen (Maus, Finger, Tastatur, reduzierte Bewegung, Wischen am Handy, neun Bildschirmgrößen) | `node simulation/tests/bewegung_test.js` | 119 von 119 |
+| Browsertest (Werte, Regler, Zahlenfelder, Abspielen, Englisch, axe-core, Laptop und Handy) | `node simulation/tests/minimal_test.js` | 98 von 98 |
+| Browsertest der Bewegungen (Maus, Finger, Tastatur, reduzierte Bewegung, Wischen am Handy, mehrere Bildschirmgrößen von 320 bis 1920 px Breite) | `node simulation/tests/bewegung_test.js` | 136 von 136 |
 | Dasselbe in WebKit, dem Unterbau von Safari (Einrichtung steht im Kopf der Datei) | `node simulation/tests/webkit_test.js` | 16 von 16 |
 | Tastatur, Kontraste, CSP, Speicher, Netz | `node simulation/aufarbeitung/a4_browser.js` | 15 von 15 |
 | Rechnung gegen die Differentialgleichung | `python3 simulation/aufarbeitung/a2_vergleich.py` und `a3_physik.py` | bestanden (61 049 Einstellungen) und 10 von 10 |
@@ -49,8 +49,8 @@ Vor den Browsertests einmal `cd simulation/tests && npm ci`.
 
 | Wo | Fassung |
 |:--|:--|
-| online (Sites-Version 5, seit 12.11.2026) | Version b5d8b9e52e, SHA-256 `5ffb4424171c40c4…` |
-| in diesem Ordner | „Stand 2026-12-28 · Version 2c4e56d837“, SHA-256 `dfd224e0d33406c0…`; noch nicht veröffentlicht |
+| frühere Adresse bei ChatGPT Sites (Sites-Version 5, seit 12.11.2026) | Version b5d8b9e52e, SHA-256 `5ffb4424171c40c4…` |
+| in diesem Ordner | „Stand 2026-12-28 · Version 97dfa904e0“, SHA-256 `b83f33370981e028…`; für <https://lukas01d.github.io/kaffee-simulation/>. Stand 28.12.2026: Das Repository dafür ist noch nicht angelegt, die Adresse öffnet sich noch nicht. |
 
 ## Nach der Messung im Januar
 

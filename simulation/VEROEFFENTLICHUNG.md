@@ -1,39 +1,49 @@
-# Auftrag: Veröffentlichung der Kaffee-Simulation (Codex, Sites)
+# Veröffentlichung der Kaffee-Simulation (GitHub Pages)
 
-> Für Codex. **Startsatz der TL (gilt immer): „Veröffentliche die Kaffee-Simulation nach simulation/VEROEFFENTLICHUNG.md.“** Erst nach dem Merge des Pull Requests durch die TL. Neu gefasst von Claude am 28.12.2026: Es gibt nur noch diesen einen Auftrag. **Vier frühere Startsätze sind gesperrt (Abschnitt 6). Kommt einer davon noch einmal, nichts veröffentlichen und bei der TL nachfragen**, sonst geht eine alte Fassung online.
+> **Entscheidung V4 der TL (28.12.2026):** Die Seite wird über GitHub veröffentlicht, nicht mehr über ChatGPT Sites: „Dann braucht man auch keine KI-Zugänge.“ Neu gefasst von Claude am 28.12.2026. **Alle früheren Startsätze für Codex sind gesperrt**, auch „Veröffentliche die Kaffee-Simulation nach simulation/VEROEFFENTLICHUNG.md.“ (Abschnitt 6). Kommt einer davon noch einmal: nichts veröffentlichen und bei der TL nachfragen.
 
-## 1 Quelle
+## 1 Was veröffentlicht wird
 
 | Punkt | Wert |
 |:--|:--|
-| Fassung | schlanke Seite mit den Korrekturen A-01 und A-02, den Bewegungen vom 28.12.2026, dem festen Kasten am Handy und den Fehlerbehebungen dazu (`simulation/AENDERUNG_2026-12-28.md`) |
-| Commit | der Merge-Commit von **Pull Request #21** auf `main` (Zweig `claude/kaffee-simulation-v3-qw4zb2`); nie ein Arbeitszweig. Ist #21 noch nicht gemergt: abbrechen und der TL melden |
-| Datei | **`simulation/minimal/Kaffee_Simulation_schlank.html`**, nicht `simulation/site/index.html` (alte Seite mit Fragen) |
-| Fuß der Seite | „Stand 2026-12-28 · Version 2c4e56d837“ |
-| Größe und SHA-256 | 188325 Bytes, `dfd224e0d33406c03a1ac295e21cad608b065c363fbbba2fc9afcb49327bfe4d` |
+| Adresse | **<https://lukas01d.github.io/kaffee-simulation/>** (der QR-Code in `simulation/qr/` enthält genau diese Adresse) |
+| Ablage der Seite | eigenes öffentliches Repository `Lukas01D/kaffee-simulation`, Zweig `gh-pages`; darin nur `index.html`, `README.md` und `.nojekyll` |
+| Datei | `simulation/minimal/Kaffee_Simulation_schlank.html` aus diesem Repository, unverändert als `index.html` |
+| Fuß der Seite | „Stand 2026-12-28 · Version 97dfa904e0“ |
+| Größe und SHA-256 | 189091 Bytes, `b83f33370981e028d98330d3f88033e154dbce7c7be47204b3bf546fefa835b1` |
 
-Vorher `git fetch origin main`, `git checkout main`, `git pull --ff-only origin main`, `git rev-parse HEAD` notieren. Dann prüfen: `python3 simulation/minimal/bauen_minimal.py --pruefen` gibt „gleich“ aus (Python 3 genügt), Fuß, Größe und SHA-256 stimmen mit der Tabelle. **Stimmt etwas nicht: abbrechen und der TL melden.** Genau diese eine Datei unverändert als `index.html` hochladen, ohne zusätzliche Skripte, Analyse- oder Zähldienste.
+**Warum ein eigenes Repository?** `wue-tutorien` enthält Lösungen, Hinweise für die TL und Material des Lehrstuhls. Eine Adresse `lukas01d.github.io/wue-tutorien/` würde Studierende mit einem Klick dorthin führen. Außerdem gibt es GitHub Pages im kostenlosen Tarif nur für öffentliche Repositorys ([GitHub Docs](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site)): Mit dem eigenen Repository kann `wue-tutorien` privat werden, ohne dass die Seite verschwindet. In `README.md` und in den Commits der Seite steht deshalb kein Hinweis auf `wue-tutorien`.
 
-## 2 Adresse und Zugang (Regel R1 der TL, 09.11.2026: immer öffentlich, ohne private Zwischenstufe)
+## 2 Regeln
 
-1. **Veröffentlichungen in wue-tutorien sind immer öffentlich** (Sites-Zugang `public`). Es gibt keine private Zwischenstufe und keine private Prüf-Site.
-2. Hauptadresse: **`waermeuebertragung-kaffee`**. Eine neue Fassung wird dort als neue Version derselben Site veröffentlicht; die Adresse und der QR-Code (`simulation/qr/`, Blatt von Tutorium 5) bleiben gültig.
-3. Die Adresse `waermeuebertragung-kaffee-pruefung` zeigt noch Fassung 3 vom 08.11.2026 (30 ml Milch, 60 min). Sie passt nicht mehr zum Blatt und ist weder zum Prüfen noch für Studierende gedacht. Nichts daran ändern, solange die TL nichts entscheidet.
-4. Die Prüfung erfolgt nach der Veröffentlichung: Live-Abnahme durch Claude (Abschnitt 5) und Gerätetest durch die TL (`simulation/ABNAHME_IPHONE.md`). Ergibt sie einen Fehler, wird er behoben und neu veröffentlicht.
+1. Immer öffentlich, ohne private Zwischenstufe (Regel R1 der TL, 09.11.2026).
+2. Der Name des Repositorys `kaffee-simulation` bleibt für immer gleich, sonst zeigt der gedruckte QR-Code ins Leere. Nicht umbenennen, nicht löschen, nicht privat stellen.
+3. `index.html` wird nie im Seiten-Repository von Hand geändert. Geändert wird hier (`simulation/minimal/src/`), gebaut, getestet, dann kopiert.
+4. Veröffentlicht wird nur, was die TL freigegeben hat.
 
-## 3 Baunachweis
+## 3 Eine neue Fassung veröffentlichen
 
-`simulation/VEROEFFENTLICHUNG_NACHWEIS.md` auf einem eigenen Zweig ergänzen (neuer Abschnitt mit Datum und Sites-Version, Übersicht oben nachziehen, kein Pull Request): Merge-Commit, Bytes und SHA-256 der Datei im Repository und der ausgelieferten Datei, Antwortkopfzeilen, Zugang mit Beleg, Adresse, Sites-Version. **Die ausgelieferte Datei ist gleich der Datei im Repository bis auf die bekannte Einfügung von Cloudflare** vor `</body>` (Skript zur Bot-Erkennung, bisher 1 114 Bytes; Entscheidung L1 der TL: so lassen). Ist der Abruf aus der Codex-Umgebung gesperrt, das vermerken; den Abgleich macht dann Claude.
+Mit Claude Code: „Veröffentliche die Kaffee-Simulation auf GitHub nach simulation/VEROEFFENTLICHUNG.md.“ (Die Sitzung braucht Schreibzugriff auf `Lukas01D/kaffee-simulation`.) Ablauf:
 
-## 4 Meldung an die TL
+1. `python3 simulation/minimal/bauen_minimal.py --pruefen` gibt „gleich“ aus; Fuß, Größe und SHA-256 stimmen mit Abschnitt 1. Sonst abbrechen und der TL melden.
+2. Datei als `index.html` in das Seiten-Repository kopieren, committen, auf `gh-pages` pushen.
+3. Bis zu 10 Minuten warten, dann Live-Abnahme (Abschnitt 5).
 
-Adresse, Sites-Version, Quelle und SHA-256 gleich dem Repository (ja oder nein), Zugang öffentlich, Zeitpunkt, Abweichungen oder „keine“.
+Ohne KI, im Browser: Repository `kaffee-simulation` auf github.com öffnen, links oben prüfen, dass der Zweig **`gh-pages`** ausgewählt ist, dann „Add file“, „Upload files“, die neue Datei mit dem Namen `index.html` hineinziehen, „Commit changes“. Nach höchstens 10 Minuten ist sie online.
+
+## 4 Einmalige Einrichtung
+
+| Schritt | Wer |
+|:--|:--|
+| Repository `kaffee-simulation` anlegen, Sichtbarkeit **Public**, leer (ohne README, `.gitignore` und Lizenz; dann wird `gh-pages` der Standardzweig) | TL (nur sie kann das) |
+| Seite auf den Zweig `gh-pages` legen | Claude |
+| Falls die Seite nach 10 Minuten nicht da ist: im Repository „Settings“, „Pages“, „Deploy from a branch“, Zweig `gh-pages`, Ordner `/ (root)`, „Save“; „Enforce HTTPS“ an | TL |
 
 ## 5 Live-Abnahme (Claude, danach in `simulation/LIVE_ABNAHME.md`)
 
 | Nr. | Prüfung | Erwartung |
 |:--|:--|:--|
-| 1 | Datei gleich dem Bau | ohne die Cloudflare-Einfügung bytegleich mit der Datei auf dem Merge-Commit; Fuß wie in Abschnitt 1 |
+| 1 | Datei gleich dem Bau | bytegleich mit der Datei im Repository (GitHub fügt nichts ein); Größe, SHA-256 und Fuß wie in Abschnitt 1 |
 | 2 | Öffnen | Kasten „nach 45 min“: Tasse 1 43,01 °C, Tasse 2 36,31 °C, Temperaturdifferenz 6,69 K; Säulen 15,50 und 23,82 kJ, Q₂ − Q₁ 8,31 kJ |
 | 3 | Regler | zehn Regler mit − und + und Zahlenfeld; Bänder „Tasse mit Deckel“ und „Blatt: Tasse speichert keine Wärme“; Tassenwärmer höchstens 14,5 W beim kA des Blatts |
 | 4 | Teil g des Blatts | Milch 63,2 °C ins Zahlenfeld: 0,00 K; dazu Zugabe 20 min: 0,39 K |
@@ -41,14 +51,19 @@ Adresse, Sites-Version, Quelle und SHA-256 gleich dem Repository (ja oder nein),
 | 6 | Standardwerte | ein einfacher Klick setzt alle zehn Regler zurück |
 | 7 | Bewegungen | Marke im Band gleitet beim Wechsel des Bereichs ($kA$ 0,0997 W/K: „einfacher Thermobecher“); Strich im Sprachknopf rutscht zur anderen Sprache; mit „Bewegung reduzieren“ gleitet nichts und „Abspielen“ läuft in zehn Stufen |
 | 8 | Englisch | Dezimalpunkt (43.01), englische Texte; nach dem Neuladen wieder Deutsch (die Seite speichert nichts) |
-| 9 | Konsole und Netzwerk | keine Skriptfehler, keine Anfragen an fremde Server; genau eine Meldung der Inhaltssicherheitsrichtlinie (sie blockiert die Cloudflare-Einfügung) ist erwartet |
+| 9 | Konsole und Netzwerk | keine Skriptfehler, keine Anfragen an fremde Server, keine Meldung der Inhaltssicherheitsrichtlinie |
 | 10 | Platz | 1366 × 768 und 1280 × 720 alle Regler ohne Bildlauf; 390 × 844 ohne waagerechtes Scrollen, der Kasten mit den Temperaturen bleibt beim Scrollen oben stehen |
 
-Danach zieht Claude `simulation/LIESMICH.md` und `simulation/minimal/LIESMICH.md` nach (Sites-Version, Datum, Fuß), damit dort immer steht, was online ist.
+Danach zieht Claude `simulation/LIESMICH.md` und `simulation/minimal/LIESMICH.md` nach (Datum, Fuß), damit dort immer steht, was online ist. Gerätetest durch die TL: `simulation/ABNAHME_IPHONE.md`.
 
-## 6 Frühere Aufträge (alle erledigt, nicht mehr ausführen)
+**Datenschutz:** Die Seite selbst speichert nichts und lädt nichts nach. GitHub protokolliert als Anbieter die IP-Adressen der Besucher ([GitHub Docs](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection)).
 
-Gesperrte Startsätze: „Veröffentliche die Kaffee-Simulation **Fassung 3** nach …“, „Veröffentliche die Kaffee-Simulation **(100 ml, 45 min)** nach …“, „Veröffentliche die **schlanke** Kaffee-Simulation nach …“, „Veröffentliche die schlanke Kaffee-Simulation **(Nachbesserung)** nach …“. Nur diese vier. Der Satz von Fassung 2 (06.11.2026) lautete wie der heutige und gilt weiter, jetzt für die Fassung aus Abschnitt 1.
+## 6 Früher: ChatGPT Sites (nicht mehr verwenden)
+
+| Adresse | Zeigt | Vorschlag |
+|:--|:--|:--|
+| `waermeuebertragung-kaffee.qarri196.chatgpt.site` | schlanke Seite vom 12.11.2026 (Sites-Version 5), ohne die Fehlerbehebungen vom 28.12.2026 | abschalten, sobald kein Blatt mit dem alten QR-Code mehr im Umlauf ist |
+| `waermeuebertragung-kaffee-pruefung.qarri196.chatgpt.site` | Fassung 3 vom 08.11.2026 mit anderen Zahlen als das Blatt | sofort abschalten |
 
 | Sites-Version | Datum | Fassung | Quelle | SHA-256 |
 |:--|:--|:--|:--|:--|

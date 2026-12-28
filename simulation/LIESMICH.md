@@ -6,14 +6,15 @@
 
 | Frage | Antwort |
 |:--|:--|
-| Adresse | <https://waermeuebertragung-kaffee.qarri196.chatgpt.site/>, öffentlich; der QR-Code auf dem Blatt und in `qr/` führt genau dorthin |
-| Online | schlanke Seite, Sites-Version 5 vom 12.11.2026, Fuß „Version b5d8b9e52e“ |
-| Neuer im Repository | ja: Bewegungen und Fehlerbehebungen vom 28.12.2026, Fuß „Version 2c4e56d837“, noch nicht veröffentlicht (`AENDERUNG_2026-12-28.md`) |
+| Adresse (V4, ab 28.12.2026) | <https://lukas01d.github.io/kaffee-simulation/>; der QR-Code in `qr/` führt dorthin. Stand 28.12.2026: Das Repository dafür ist noch nicht angelegt, die Adresse öffnet sich noch nicht. |
+| Frühere Adresse | `waermeuebertragung-kaffee.qarri196.chatgpt.site` (Sites-Version 5 vom 12.11.2026, Fuß „Version b5d8b9e52e“); der QR-Code auf dem Blatt vom 16.12.2026 führt noch dorthin und wird mit dem neuen Blatt ersetzt |
+| Aktuelle Fassung | Bewegungen, fester Kasten am Handy und Fehlerbehebungen vom 28.12.2026, Fuß „Version 97dfa904e0“ (`AENDERUNG_2026-12-28.md`) |
 | Datei der Seite | `minimal/Kaffee_Simulation_schlank.html` (eine Datei, läuft auch ohne Netz) |
 | Quellen, Bauen, Testen | `minimal/LIESMICH.md` |
 | Rechenmodell | `modell/kaffee_modell.py` (gleich der Datei des Blatts) und `modell/werte.py` (gleiche Zahlen wie beim Blatt vom 16.12.2026), im Browser `site/src/modell.js`; der Rechenkern bleibt unverändert |
 | Entscheidungen der TL | `AENDERUNG_2026-11-10.md`, `AENDERUNG_2026-11-11.md` (auch 12.11.), `AENDERUNG_2026-12-28.md`; Regeln G1, R1, L1 in `ENTSCHEIDUNGEN_F3.md` |
-| Veröffentlichen | `VEROEFFENTLICHUNG.md` (ein Startsatz für alle Fassungen, durch Codex) |
+| Veröffentlichen | `VEROEFFENTLICHUNG.md` (GitHub Pages, eigenes Repository `kaffee-simulation`; ChatGPT Sites wird nicht mehr verwendet) |
+| Gestaltung überdenken | `UEBERGABE_GESTALTUNG_2026-12-28.md` (Arbeitsauftrag für den Chat, der das Blatt neu gestaltet) |
 | Unabhängige Prüfung | `X7_AUFTRAG.md` (Codex, noch nicht gelaufen) |
 | Gerätetest | `ABNAHME_IPHONE.md` (für die schlanke Seite noch nicht gemeldet) |
 | Nach der Messung im Januar | `minimal/LIESMICH.md`, Abschnitt „Nach der Messung“ |

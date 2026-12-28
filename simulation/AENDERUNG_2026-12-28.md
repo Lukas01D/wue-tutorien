@@ -51,6 +51,9 @@ Beide sind fertig gebaut und getestet, liegen aber außerhalb der Seite in `mini
 | Dunkler Kontrastmodus (Windows): Tasse 2 kaum zu sehen | Diagramm und Säulen auf hellem Grund |
 | Kleinigkeiten: „Milch nach 17.4 min“ mit Punkt; Zahlen im Kasten ragten bei 481 bis 541 px Breite aus ihrer Spalte; Zahlenfelder unter 16 px (das iPhone vergrößert dann die Seite); Schieber nach Neustart des Browsers verstellt | behoben |
 | Anleitungen aus der Sitzung vom 08. und 09.11. führten in die Irre: Ein alter Startsatz in `VEROEFFENTLICHUNG.md` hätte die frühere Seite mit Fragen wieder online gestellt; Geräteliste, Hinweistext und Einstieg beschrieben die alte Seite | `VEROEFFENTLICHUNG.md` und `ABNAHME_IPHONE.md` neu, Einstieg `LIESMICH.md`, Vermerke in den alten Dokumenten |
+| Aus der Gestaltungsprüfung am selben Tag: Der feste Kasten (E1) verdeckte bei 320 px Breite Bedienelemente mit Tastaturfokus (WCAG 2.4.11), nahm bei 400 % Zoom 81 % der Höhe ein und fehlte auf großen Handys im Querformat | Der Abstand beim Springen richtet sich nach der gemessenen Höhe des Kastens (Deutsch und Englisch); in sehr niedrigen Fenstern steht er nicht fest; er gilt jetzt bis 1023 px Breite |
+| Dunkelt der Browser helle Seiten zwangsweise ab, waren Tasse 2 und die kJ-Zahlen fast unsichtbar | Die Seite meldet dem Browser, dass sie hell bleiben soll (`color-scheme: only light`) |
+| Der Wert an der Klammer der Säulen (8,31 kJ) war schwarz statt rotorange wie alle Differenzen | Farbe berichtigt |
 
 Bestätigt: 528 von 528 Zahlen der Seite (44 Einstellungen aus Blatt, Lösung und Hinweisen vom 16.12.2026, Deutsch und Englisch) sind gleich einer unabhängigen Rechnung. Alles, was das Blatt an der Seite verlangt (nach e, in g4 und g5), lässt sich einstellen und ergibt die Werte des Blatts.
 
@@ -71,7 +74,9 @@ Bekannt und nicht geändert: Bei doppelter Schriftgröße (nur Text, 390 px) rag
 |:--|:--|:--|
 | E1 | Am Handy den Kasten mit den Temperaturen oben stehen lassen? Vorher war die Differenz beim Einstellen von Milchtemperatur, Milchmenge und $kA$ nicht im Bild, genau das verlangt g4. | **eingebaut** am 28.12.2026. Auf die Frage, ob der Pull Request mit dem festen Kasten geöffnet werden soll, antwortete die TL: „bitte online stellen“. Zurücknehmen: eine Regel in `schlank.css`. |
 | E2 | Zugabe auch später als $t$ erlauben? Dann zeigt die Seite den schwarzen Kaffee (72 °C nach 10 min, 51,51 °C nach 45 min). | erst nach dem Testlauf entscheiden, „Zugabe höchstens $t$“ war Wunsch der TL |
-| E3 | Prüfadresse `waermeuebertragung-kaffee-pruefung` zeigt noch die Fassung vom 08.11. mit anderen Zahlen als das Blatt | abschalten |
+| E3 | Alte Adressen bei ChatGPT: Die Prüfadresse zeigt noch die Fassung vom 08.11. mit anderen Zahlen als das Blatt, die Hauptadresse die vom 12.11. | Prüfadresse sofort abschalten, Hauptadresse, sobald kein Blatt mit dem alten QR-Code mehr im Umlauf ist |
+| V4 | Veröffentlichung über GitHub statt über ChatGPT Sites, neuer QR-Code | **entschieden** am 28.12.2026: „GitHub finde ich da besser. Dann braucht man auch keine KI-Zugänge“ (`VEROEFFENTLICHUNG.md`) |
+| E6 | Gestaltung noch einmal überdenken | **als Arbeitsauftrag** an den Chat, der das Blatt neu gestaltet (`UEBERGABE_GESTALTUNG_2026-12-28.md`) |
 | E4 | Probe „Menü“ (Auswahl der Alltagsvergleiche) einbauen? | erst ansehen; im Zweifel weglassen (G1) |
 | E5 | Probe „Halten“ bei „Standardwerte“ einbauen? | nein, das Blatt braucht den einfachen Tipp |
 
@@ -79,14 +84,14 @@ Bekannt und nicht geändert: Bei doppelter Schriftgröße (nur Text, 390 px) rag
 
 | Test | Ergebnis am 28.12.2026 |
 |:--|:--|
-| `minimal_test.js` (Laptop und Handy; 63 bisherige und die neuen Prüfungen zu den Behebungen) | 96 von 96 |
-| `bewegung_test.js` (neu: drei Bewegungen mit Maus, Finger und Tastatur, reduzierte Bewegung, Wischen am Handy, Kontrastmodus, neun Bildschirmgrößen, axe-core in den Zwischenzuständen) | 119 von 119 |
+| `minimal_test.js` (Laptop und Handy; 63 bisherige und die neuen Prüfungen zu den Behebungen) | 98 von 98 |
+| `bewegung_test.js` (neu: drei Bewegungen mit Maus, Finger und Tastatur, reduzierte Bewegung, Wischen am Handy, Kontrastmodus, mehrere Bildschirmgrößen von 320 bis 1920 px Breite, axe-core in den Zwischenzuständen) | 136 von 136 |
 | `webkit_test.js` (neu: Bewegungen, Zahlenfelder und Anordnung in WebKit, dem Unterbau von Safari) | 16 von 16 |
 | `a4_browser.js` (Tastatur, Kontraste, CSP, Speicher, Netz; reduzierte Bewegung auf Stufen umgestellt) | 15 von 15 |
 | `a2_vergleich.py`, `a3_physik.py` | bestanden (61 049 Einstellungen gegen die Differentialgleichung), 10 von 10 |
 | `test_kern.py`, `test_texte.py`, `browsertest.js` (frühere Seite, unverändert) | 34 von 34, 16 von 16, 107 von 107 |
 | `probe/probe_test.js` (Halten und Menü) | 57 von 57 |
-| Bau | „gleich“ bei `--pruefen`; 188325 Bytes (vorher 173 980) |
+| Bau | „gleich“ bei `--pruefen`; 189091 Bytes (vorher 173 980) |
 
 Gegenprobe zu den Tests: Zehn absichtlich eingebaute Fehler (zum Beispiel eingefrorene Zeitlinie, starre Säulen, Wischen ohne Zurückstellen) werden alle bemerkt. Dazu 780 zufällige Bedienschritte mit 156 Vergleichen gegen eine frische Seite: keine Abweichung. Die Fassung wurde in zwei Runden von unabhängigen Prüfern angegriffen; ihre bestätigten Befunde sind behoben oder stehen in den Abschnitten 5 und 6.
 
