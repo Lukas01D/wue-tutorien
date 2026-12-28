@@ -1,0 +1,24 @@
+/* Probe (nicht in der Seite, probe/LIESMICH.md): Halten bei „Standardwerte“ und Menü der Vergleiche */
+#knopf-blatt { position: relative; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
+#knopf-blatt::after { content: attr(data-text); position: absolute; inset: -1px; display: grid; place-content: center; background: var(--blau); color: #fff; clip-path: inset(0 100% 0 0); pointer-events: none; transition: clip-path .2s cubic-bezier(.33, 1, .68, 1); }
+#knopf-blatt.haelt::after { clip-path: inset(0); transition: clip-path .7s linear; }
+#knopf-blatt.fertig::after { clip-path: inset(0); opacity: 0; transition: opacity .35s; }
+.regler { position: relative; }
+.regler-raster .pm, .regler-raster .feld { position: relative; z-index: 1; }   /* ein langer Name liegt nie über + und Zahlenfeld */
+.lineal .band-text.mit-menue { height: 26px; margin-top: 0; }
+.mit-menue button { position: absolute; top: 0; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 6px; min-height: 26px; padding: 0 4px; border: 0; background: none; font: inherit; color: var(--blau); white-space: nowrap; cursor: pointer; }
+.mit-menue button.links { transform: none; margin-left: -4px; } .mit-menue button.rechts { transform: translateX(-100%); margin-left: 4px; }
+.mit-menue button::after { content: ""; width: 7px; height: 7px; margin-top: -4px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.mit-menue button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.menue { position: absolute; z-index: 5; max-width: 100%; max-height: 70vh; overflow-y: auto; background: var(--karte); border: 2px solid var(--tinte); outline: 3px solid var(--karte); transform-origin: var(--ursprung); animation: menue-auf .17s cubic-bezier(.33, 1, .68, 1); }
+.menue.zu { opacity: 0; transform: scale(.97); transition: opacity .1s, transform .1s; pointer-events: none; }
+@keyframes menue-auf { from { opacity: 0; transform: scale(.94); } }
+.menue button { display: flex; align-items: center; justify-content: space-between; gap: 6px 18px; width: 100%; min-height: 36px; padding: 4px 12px; border: 0; border-bottom: 1px solid var(--linie-fein); background: none; font: inherit; font-size: .95rem; text-align: left; color: var(--tinte); cursor: pointer; }
+.menue button:last-child { border-bottom: 0; }
+.menue button[aria-checked="true"] { font-weight: 600; color: var(--blau); background: var(--blau-hell); }
+.menue button:hover { background: var(--blau-hell); }
+.menue button:focus-visible { outline-offset: -3px; }
+.menue .wert { font-family: var(--zahl); font-size: .85rem; font-weight: 400; color: var(--leise); white-space: nowrap; }
+@media (pointer: coarse) { .menue button { min-height: 44px; } }
+@media (forced-colors: active) { #knopf-blatt::after { display: none; } }
+@media (prefers-reduced-motion: reduce) { .menue { animation: none; } #knopf-blatt.haelt::after { transition: clip-path .7s steps(4) !important; } }

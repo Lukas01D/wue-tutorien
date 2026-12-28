@@ -10,12 +10,15 @@
 .saeule2 { fill: var(--k2); stroke: none; }
 /* Zeitangabe im Kasten kräftiger, auch auf dem Handy sichtbar (dort als eigene Zeile) */
 .kern .zeit { font-weight: 600; font-size: 1.1rem; color: var(--tinte); }
+@media (min-width: 700px) { .kern .zeit { min-width: calc(15ch + 24px); } }   /* Platz für „nach 179,9 min“: beim Abspielen springen die Spalten nicht */
+@media (min-width: 481px) and (max-width: 699px) { .kern { grid-template-columns: repeat(3, minmax(0, 1fr)); } .kern .zeit { grid-column: 1 / -1; border-right: 0; border-bottom: 1px solid var(--linie-fein); } }
 @media (min-width: 1024px) { .kern .zeit { font-size: 1.3rem; } }
 @media (max-width: 480px) { .kern .zeit { display: block; grid-column: 1 / -1; padding: 4px 8px; font-size: 1rem; } #w1 { color: var(--k1-text); } }   /* kleinere Zahl: dunkleres Hellbraun für Kontrast 4,5 */
 @media (min-width: 1024px) { .buehne { position: static; max-height: none; overflow: visible; } }
 .reihe { display: grid; grid-template-columns: minmax(0, 1fr); }
 .saeulen-feld { padding: 6px 12px 0; border-top: 1px solid var(--linie-fein); }
 .saeulen-feld .saeulen { width: 100%; max-width: 250px; height: auto; margin: 2px auto 6px; }
+.saeulen-titel .zeile { display: block; }   /* Zeit immer in eigener Zeile, sonst bricht der Titel beim Abspielen um und alles darunter rutscht */
 .saeulen-hinweis { margin: -2px 0 8px; font-size: .8rem; text-align: center; }
 @media (min-width: 900px) {
   .reihe { grid-template-columns: minmax(0, 1fr) 300px; }
@@ -23,7 +26,8 @@
 }
 .knoepfe { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 8px; margin: 0 0 10px; }
 .knoepfe .knopf { min-height: 38px; margin: 0; padding: 3px 10px; }
-#abspielen { min-width: 7.2em; }
+#abspielen { min-width: 6.6em; }   /* gleich breit bei „Abspielen“ und „Anhalten“; lässt am Laptop 10 px Luft, sonst brechen die Knöpfe in Safari um */
+@media (max-width: 899px) { .knoepfe { column-gap: clamp(8px, 30vw - 90px, 28px); } }   /* Handy: mehr Abstand, damit niemand „Standardwerte“ aus Versehen trifft */
 /* Regler kompakter als auf der Hauptseite (Bedienflächen mindestens 36 px), damit Diagramm und alle Regler auf einen Bildschirm passen */
 .regler-bereich { padding: 4px 12px 2px; }
 .regler-raster { display: grid; gap: 0 18px; }
@@ -37,11 +41,15 @@
 .regler-raster .regler { gap: 2px 6px; margin: 0 0 4px; }
 .regler-raster .regler .name { font-size: .95rem; }
 .regler-raster .pm { flex: 0 0 36px; width: 36px; height: 36px; font-size: 1.15rem; }
+.pm[aria-disabled="true"], .pm[aria-disabled="true"]:hover { border-color: var(--linie); color: var(--linie); background: none; cursor: not-allowed; }
 .regler-raster .lineal input[type=range] { height: 36px; }
 .regler-raster .lineal input[type=range]::-webkit-slider-thumb { width: 18px; height: 30px; margin-top: -5px; }
 .regler-raster .lineal input[type=range]::-moz-range-thumb { width: 14px; height: 26px; }
 .regler-raster .skala { margin-top: -5px; height: 1em; font-size: .68rem; }
+@media (max-width: 350px) { .regler-raster .skala span:nth-child(even) { display: none; } }   /* sonst stoßen die Zahlen zusammen */
 .regler-raster .feld { flex: 0 0 4.8em; width: 4.8em; min-height: 36px; padding: 3px 8px; font-size: .95rem; }
+@media (pointer: coarse) { .regler-raster .feld { font-size: 1rem; } }   /* unter 16 px vergrößert das iPhone beim Antippen die ganze Seite */
+.dia .kbeschr, .dia .leise-text { paint-order: stroke; stroke: var(--karte); stroke-width: 3.5px; stroke-linejoin: round; }   /* heller Rand, damit Gitter und Kurven die Schrift nicht stören */
 .jetzt { stroke: var(--blau); stroke-width: 1.5; stroke-dasharray: 3 3; }
 .zukunft { fill: var(--karte); opacity: .82; }
 /* logarithmischer Regler: gleichmäßige Striche der Hauptseite passen nicht zur Skala, daher nur die Grundlinie */
@@ -52,9 +60,45 @@
 .bereich-kopf { display: flex; justify-content: space-between; gap: 8px; margin: 0; font-size: .95rem; color: var(--blau); }
 .bereich-kopf .zahl { font-family: var(--zahl); font-size: .85rem; color: var(--leise); white-space: nowrap; }
 .bereich-text { margin: 1px 0 0; font-size: .85rem; color: var(--leise); line-height: 1.35; }
-.lineal .band { position: relative; height: 6px; margin: 3px 11px 0; }
-.lineal .band span { position: absolute; top: 0; height: 6px; background: var(--linie-fein); border-right: 2px solid var(--karte); box-sizing: border-box; }
-.lineal .band span.an { background: var(--blau); }
+.lineal .band { position: relative; height: 6px; margin: 3px 11px 0; background: var(--linie-fein); }
+.lineal .band i { position: absolute; top: 0; height: 6px; min-width: 7px; background: var(--blau); transition: left var(--gleiten), width var(--gleiten); }   /* aktiver Bereich */
+.lineal .band span { position: absolute; top: 0; width: 2px; height: 6px; margin-left: -1px; background: var(--karte); }   /* Grenzen, liegen über der Marke */
 .lineal .band-text { position: relative; height: 1.35em; margin: 2px 11px 0; font-size: .9rem; font-weight: 600; color: var(--blau); }
 .lineal .band-text span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
 .lineal .band-text span.links { transform: none; } .lineal .band-text span.rechts { transform: translateX(-100%); }
+
+/* ---------------------------------------------------------------- Bewegung (Auftrag der TL vom 28.12.2026)
+   Drei Stellen, jede mit einer Aufgabe: Knopf „Abspielen“ (Fortschritt), Marke im Band der Vergleiche, Strich im Sprachknopf.
+   Eine Kurve für alles, ohne Überschwingen, jederzeit unterbrechbar; Zahlen, Kurven, Säulen und Griffe bewegen sich nie von
+   selbst, sie zeigen Werte. Bei „Bewegung reduzieren“ springt alles (Regel in stil.css, unten auf ::after erweitert). */
+:root { --gleiten: .18s cubic-bezier(.33, 1, .68, 1); }
+
+/* „Abspielen“ wird zur Zeitachse von 0 bis t: Dieselbe Beschriftung liegt noch einmal weiß auf Blau darüber und wird von links
+   freigegeben (--p setzt schlank.js in der Bildschleife). Am Ende ist der Knopf voll, also wieder im Ruhezustand. */
+#abspielen { position: relative; }
+#abspielen::after { content: attr(data-text); position: absolute; inset: -1px; display: none; place-content: center; background: var(--blau); color: #fff;
+                    clip-path: inset(0 calc(100% - var(--p, 0%)) 0 0); pointer-events: none; }
+#abspielen.fortschritt, #abspielen.fortschritt:hover { background: var(--blau-hell); color: var(--blau); }
+#abspielen.fortschritt::after { display: grid; }
+
+/* Sprachknopf: Der Strich unter der aktiven Sprache streckt sich beim Drücken zur anderen, wird dabei dünner und zieht sich dort
+   wieder zusammen. l und r sind seine Abstände vom linken und rechten Rand als Anteil der sieben Zeichen „DE ↔ EN“. */
+@property --sp-l { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --sp-r { syntax: "<number>"; inherits: false; initial-value: .7143; }
+.sprache { -webkit-tap-highlight-color: transparent; }
+.sprache b { text-decoration: none; }
+.sp-text { position: relative; display: inline-block; }
+.sp-text i { --sp-l: 0; --sp-r: .7143; --sp-o: calc(2.4px * (.7143 - var(--sp-l) - var(--sp-r))); position: absolute; left: 0; right: 0; bottom: -4px; height: 4px; background: var(--tinte);
+             clip-path: inset(var(--sp-o) calc(100% * var(--sp-r)) var(--sp-o) calc(100% * var(--sp-l))); transition: --sp-l .12s cubic-bezier(.33, 1, .68, 1), --sp-r .2s cubic-bezier(.33, 1, .68, 1); }
+html[lang="en"] .sp-text i { --sp-l: .7143; --sp-r: 0; transition: --sp-r .12s cubic-bezier(.33, 1, .68, 1), --sp-l .2s cubic-bezier(.33, 1, .68, 1); }
+.sprache.drueckt .sp-text i { --sp-r: .5; }
+html[lang="en"] .sprache.drueckt .sp-text i { --sp-l: .5; --sp-r: 0; }
+
+@media (forced-colors: active) {   /* Kontrastmodus: Diagramm und Säulen behalten ihre Farben auf hellem Grund */
+  .dia, .saeulen { forced-color-adjust: none; background: var(--karte); }
+  .lineal input[type=range]::-webkit-slider-runnable-track { border-bottom: 2px solid CanvasText; }
+  .pm[aria-disabled="true"] { color: GrayText; border-color: GrayText; }
+  #abspielen::after { display: none !important; }
+  .sp-text i, .lineal .band i { forced-color-adjust: none; background: Highlight; }
+}
+@media (prefers-reduced-motion: reduce) { *::before, *::after { transition: none !important; } }

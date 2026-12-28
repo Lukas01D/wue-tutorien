@@ -16,7 +16,7 @@ Amount of coffee $V_\mathrm{K}$
 @schlank_r_CT
 Heat capacity of the cup $C_\mathrm{T}$
 @schlank_saeulen_t
-Heat released to the room up to $t$ = {t} min
+Heat released to the room up to <span class="zeile">$t$ = {t} min</span>
 @schlank_saeulen_aria
 Bars: heat released to the room up to {t} min, cup 1 {q1} kJ, cup 2 {q2} kJ, difference {dq} kJ
 @schlank_saeulen_negativ

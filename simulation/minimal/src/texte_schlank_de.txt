@@ -16,7 +16,7 @@ Kaffeemenge $V_\mathrm{K}$
 @schlank_r_CT
 Wärmekapazität der Tasse $C_\mathrm{T}$
 @schlank_saeulen_t
-An den Raum abgegebene Wärme bis $t$ = {t} min
+An den Raum abgegebene Wärme bis <span class="zeile">$t$ = {t} min</span>
 @schlank_saeulen_aria
 Säulen: an den Raum abgegebene Wärme bis {t} min, Tasse 1 {q1} kJ, Tasse 2 {q2} kJ, Unterschied {dq} kJ
 @schlank_saeulen_negativ

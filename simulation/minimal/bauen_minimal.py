@@ -3,6 +3,7 @@
 
 Aufruf: python3 simulation/minimal/bauen_minimal.py            (baut)
         python3 simulation/minimal/bauen_minimal.py --pruefen   (baut im Speicher und vergleicht mit der Datei)
+        … --mit halten,menue --ziel DATEI                       (Probe mit Teilen aus probe/, nie für die Veröffentlichung)
 
 Damit die Seite aussieht und rechnet wie die Hauptseite, übernimmt der Bau unverändert aus simulation/site/src:
 modell.js (Rechenkern), stil.css (Optik), texte_de.txt und texte_en.txt (Texte) und aus oberflaeche.js die Bausteine
@@ -23,10 +24,11 @@ sys.path.insert(0, SITE)
 import bauen as haupt  # noqa: E402
 import tex2mathml  # noqa: E402
 
-STAND = "2026-11-12"
+STAND = "2026-12-28"
 DESIGN = "3"   # Wahl der TL vom 12.11.2026: Band. Darstellung der Alltagsvergleiche; Vorschauen anderer Varianten mit --design N --ziel DATEI
 ZIEL = os.path.join(HIER, "Kaffee_Simulation_schlank.html")
-BAUSTEINE = ["T", "F", "zahl", "liesZahl", "textOhneTags", "el", "imBild", "begrenze", "reglerTexte", "setze"]
+PROBE = []     # Teile aus probe/, die auf eine Entscheidung der TL warten („halten“, „menue“); in der Seite sind sie nicht enthalten
+BAUSTEINE = ["T", "F", "zahl", "liesZahl", "textOhneTags", "el", "begrenze", "reglerTexte", "setze"]
 # Änderungen an Bausteinen beim Bau (Paare alt, neu). Seit 12.11.2026 leer: saeulen() steht mit Nulllinie in src/schlank.js (Befund A-02)
 ERSATZ = {}
 
@@ -79,6 +81,8 @@ def pruefsumme():
     for n in ("modell.js", "oberflaeche.js", "stil.css", "texte_de.txt", "texte_en.txt"):
         h.update(n.encode() + b"\0" + open(os.path.join(SITE, "src", n), "rb").read() + b"\0")
     h.update(b"bauen_minimal.py\0" + open(os.path.abspath(__file__), "rb").read())
+    for n in PROBE:
+        h.update(n.encode() + b"\0" + lies(os.path.join(HIER, "probe", n + ".js")).encode("utf-8") + b"\0")
     return h.hexdigest()
 
 
@@ -96,6 +100,9 @@ def bauen():
     if eigen.count("//@@BAUSTEINE@@") != 1:
         raise haupt.BauFehler("schlank.js: Platzhalter //@@BAUSTEINE@@")
     eigen = eigen.replace("  //@@BAUSTEINE@@", "\n\n".join(teile))
+    if eigen.count("  //@@PROBE@@\n") != 1:
+        raise haupt.BauFehler("schlank.js: Platzhalter //@@PROBE@@")
+    eigen = eigen.replace("  //@@PROBE@@\n", "".join(lies(os.path.join(HIER, "probe", n + ".js")) for n in PROBE))
     summe = pruefsumme()
     js = "\n".join([
         "// Kaffee mit Milch: Simulation, schlanke Seite. Gebaut mit simulation/minimal/bauen_minimal.py (Stand %s, Quellen %s)." % (STAND, summe[:10]),
@@ -107,7 +114,8 @@ def bauen():
     if "</script" in js.lower():
         raise haupt.BauFehler("</script im Skript")
     css = (lies(os.path.join(SITE, "src", "stil.css")).replace("{{FONTS}}", haupt.schriften_css()).rstrip() + "\n"
-           + lies(os.path.join(SRC, "schlank.css")).rstrip() + "\n" + haupt.lizenz_kommentar() + "\n")
+           + lies(os.path.join(SRC, "schlank.css")).rstrip() + "\n"
+           + (lies(os.path.join(HIER, "probe", "probe.css")).rstrip() + "\n" if PROBE else "") + haupt.lizenz_kommentar() + "\n")
     h = lambda s: "'sha256-" + base64.b64encode(hashlib.sha256(s.encode("utf-8")).digest()).decode("ascii") + "'"
     csp = ("default-src 'none'; script-src %s; style-src %s; font-src data:; img-src data:; base-uri 'none'; form-action 'none'"
            % (h(js), h(css)))
@@ -118,11 +126,15 @@ def bauen():
 
 
 def main():
-    global DESIGN, ZIEL
+    global DESIGN, ZIEL, PROBE
     if "--design" in sys.argv:
         DESIGN = sys.argv[sys.argv.index("--design") + 1]
     if "--ziel" in sys.argv:
         ZIEL = os.path.abspath(sys.argv[sys.argv.index("--ziel") + 1])
+    if "--mit" in sys.argv:
+        PROBE = sys.argv[sys.argv.index("--mit") + 1].split(",")
+        if "--ziel" not in sys.argv:
+            raise haupt.BauFehler("--mit nur zusammen mit --ziel (die Probe ersetzt nie die Seite)")
     seite = bauen()
     if "--pruefen" in sys.argv:
         alt = open(ZIEL, "rb").read() if os.path.exists(ZIEL) else b""
