@@ -16,7 +16,7 @@
 | 8 | Zeit auf 15 min ziehen und zurück auf 45 min | Zugabe steht wieder auf 45 min, Differenz 6,69 K | |
 | 9 | beim Tassenwärmer `5,98` eintippen, dann woanders hintippen | das Feld behält 5,98; Tasse 1 53,56 °C | |
 | 10 | „Bewegung reduzieren“ einschalten, Seite neu laden, „Abspielen“ | zehn ruhige Stufen, der Knopf füllt sich in Stufen; sonst keine Bewegung | |
-| 11 | Mit dem Finger auf einem Schieber ansetzen und die Seite nach oben wischen, mehrmals bis zum Ende | die Seite scrollt, kein Wert ändert sich | |
+| 11 | Mit dem Finger auf einem Schieber ansetzen und die Seite nach oben wischen, mehrmals bis zum Ende | die Seite scrollt, kein Wert ändert sich; der Kasten mit den Temperaturen bleibt oben stehen und ist bei jedem Regler zu sehen, auch mit geöffneter Bildschirmtastatur | |
 | 12 | Querformat, dann Zoom mit zwei Fingern | lesbar, kein waagerechtes Scrollen ohne Zoom | |
 | 13 | Android (Chrome), wenn verfügbar: Zeilen 1 bis 7 und 11 | wie iPhone | |
 | 14 | VoiceOver, wenn Zeit ist: „Abspielen“, „Standardwerte“, ein Regler | Namen und Werte werden vorgelesen; beim Anhalten und am Ende des Abspielens werden die Werte angesagt | |

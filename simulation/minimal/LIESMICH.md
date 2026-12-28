@@ -34,10 +34,10 @@ Beim Abspielen werden je Bild nur noch die beweglichen Teile geändert (Schleier
 
 | Schritt | Befehl | Stand 28.12.2026 |
 |:--|:--|:--|
-| Bauen | `python3 simulation/minimal/bauen_minimal.py` | 188052 Bytes |
+| Bauen | `python3 simulation/minimal/bauen_minimal.py` | 188325 Bytes |
 | Passt die Datei zum Quellstand? | `python3 simulation/minimal/bauen_minimal.py --pruefen` | „gleich“ |
 | Browsertest (Werte, Regler, Zahlenfelder, Abspielen, Englisch, axe-core, Laptop und Handy) | `node simulation/tests/minimal_test.js` | 96 von 96 |
-| Browsertest der Bewegungen (Maus, Finger, Tastatur, reduzierte Bewegung, Wischen am Handy, neun Bildschirmgrößen) | `node simulation/tests/bewegung_test.js` | 108 von 108 |
+| Browsertest der Bewegungen (Maus, Finger, Tastatur, reduzierte Bewegung, Wischen am Handy, neun Bildschirmgrößen) | `node simulation/tests/bewegung_test.js` | 119 von 119 |
 | Dasselbe in WebKit, dem Unterbau von Safari (Einrichtung steht im Kopf der Datei) | `node simulation/tests/webkit_test.js` | 16 von 16 |
 | Tastatur, Kontraste, CSP, Speicher, Netz | `node simulation/aufarbeitung/a4_browser.js` | 15 von 15 |
 | Rechnung gegen die Differentialgleichung | `python3 simulation/aufarbeitung/a2_vergleich.py` und `a3_physik.py` | bestanden (61 049 Einstellungen) und 10 von 10 |
@@ -50,7 +50,7 @@ Vor den Browsertests einmal `cd simulation/tests && npm ci`.
 | Wo | Fassung |
 |:--|:--|
 | online (Sites-Version 5, seit 12.11.2026) | Version b5d8b9e52e, SHA-256 `5ffb4424171c40c4…` |
-| in diesem Ordner | „Stand 2026-12-28 · Version 855d1f3806“, SHA-256 `8647080c171a5140…`; noch nicht veröffentlicht |
+| in diesem Ordner | „Stand 2026-12-28 · Version 2c4e56d837“, SHA-256 `dfd224e0d33406c0…`; noch nicht veröffentlicht |
 
 ## Nach der Messung im Januar
 

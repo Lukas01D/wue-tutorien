@@ -156,6 +156,17 @@ const axe = async p => {
     pruefe('Mit eigener CSP: Bedienung führt zu den Werten des Blatts', (await text(p, '#kern')).includes('43.01'));
   });
 
+  // Kasten bleibt am Handy oben (E1): Differenz und jeder Regler zugleich im Bild, Fokus nie unter dem Kasten, am Laptop unverändert
+  const kasten_oben = Promise.all([[390, 664], [390, 844], [844, 390], [1366, 768]].map(([w, h]) => seite({ viewport: { width: w, height: h }, name: w + ' × ' + h + ': ' }, async p => {
+    const n = w + ' × ' + h + ': ';
+    if (w > 899) { pruefe(n + 'Kasten am Laptop unverändert', (await p.$eval('#kern', k => getComputedStyle(k).position)) === 'static'); return; }
+    const weg = await p.evaluate(async () => { const l = []; for (const r of document.querySelectorAll('.regler')) { r.scrollIntoView({ block: 'center' }); await new Promise(f => requestAnimationFrame(f)); const w = document.getElementById('wd').getBoundingClientRect(), q = r.querySelector('input[type=range]').getBoundingClientRect(), k = document.getElementById('kern').getBoundingClientRect(); if (!(w.top >= 0 && w.bottom <= innerHeight && q.top >= k.bottom - 1 && q.bottom <= innerHeight)) l.push(r.dataset.r); } return l; });
+    pruefe(n + 'Temperaturdifferenz bei allen zehn Reglern im Bild', weg.length === 0, weg.join(', '));
+    await p.focus('#rf-CT'); let verdeckt = 0;
+    for (let i = 0; i < 40; i++) { await p.keyboard.press('Shift+Tab'); verdeckt += await p.evaluate(() => { const a = document.activeElement, r = a.getBoundingClientRect(), k = document.getElementById('kern').getBoundingClientRect(); return a.closest('.regler') && r.top < k.bottom - 2 && r.bottom > k.top + 2 ? 1 : 0; }); }
+    pruefe(n + 'Fokus beim Zurücktabben nie unter dem Kasten (WCAG 2.4.11)', verdeckt === 0, verdeckt);
+  })));
+
   // Dunkler Kontrastmodus: Diagramm und Säulen auf hellem Grund, sonst wäre Tasse 2 unsichtbar (Befund B-10)
   const kontrast = seite({ ...LAPTOP, forcedColors: 'active', colorScheme: 'dark', name: 'Kontrastmodus: ' }, async p => {
     pruefe('Kontrastmodus dunkel: Diagramm und Säulen auf hellem Grund, Fortschritt ohne doppelte Schrift', await p.evaluate(() => ['dia', 'saeulen'].every(id => getComputedStyle(document.getElementById(id)).backgroundColor === 'rgb(255, 253, 248)')) && (await p.$eval('#abspielen', k => getComputedStyle(k, '::after').display)) === 'none');
@@ -210,7 +221,7 @@ const axe = async p => {
     pruefe(w + ' × ' + h + ': Zahlen im Kasten passen in ihre Spalten', await p.$$eval('#w1, #w2, #wd', l => l.every(x => x.scrollWidth <= x.clientWidth + 1)), await p.$$eval('#w1, #w2, #wd', l => l.map(x => x.scrollWidth + '/' + x.clientWidth).join(' ')));
   })));
 
-  await Promise.all([abspielen(LAPTOP, 'Laptop: '), abspielen(HANDY, 'Handy: '), band(LAPTOP, 'Laptop: '), band(HANDY, 'Handy: '), schalter(LAPTOP, 'Laptop: '), schalter(HANDY, 'Handy: '), reduziert, raum, wischen, kontrast, richtlinie]);
+  await Promise.all([abspielen(LAPTOP, 'Laptop: '), abspielen(HANDY, 'Handy: '), band(LAPTOP, 'Laptop: '), band(HANDY, 'Handy: '), schalter(LAPTOP, 'Laptop: '), schalter(HANDY, 'Handy: '), reduziert, raum, wischen, kontrast, richtlinie, kasten_oben]);
   await b.close();
   let ok = 0;
   for (const [name, gut, info] of erg) { console.log((gut ? 'bestanden   ' : 'FEHLER      ') + name + (gut || !info ? '' : '  [' + info + ']')); ok += gut; }

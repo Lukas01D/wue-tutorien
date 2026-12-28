@@ -8,7 +8,7 @@
 |:--|:--|
 | Adresse | <https://waermeuebertragung-kaffee.qarri196.chatgpt.site/>, öffentlich; der QR-Code auf dem Blatt und in `qr/` führt genau dorthin |
 | Online | schlanke Seite, Sites-Version 5 vom 12.11.2026, Fuß „Version b5d8b9e52e“ |
-| Neuer im Repository | ja: Bewegungen und Fehlerbehebungen vom 28.12.2026, Fuß „Version 855d1f3806“, noch nicht veröffentlicht (`AENDERUNG_2026-12-28.md`) |
+| Neuer im Repository | ja: Bewegungen und Fehlerbehebungen vom 28.12.2026, Fuß „Version 2c4e56d837“, noch nicht veröffentlicht (`AENDERUNG_2026-12-28.md`) |
 | Datei der Seite | `minimal/Kaffee_Simulation_schlank.html` (eine Datei, läuft auch ohne Netz) |
 | Quellen, Bauen, Testen | `minimal/LIESMICH.md` |
 | Rechenmodell | `modell/kaffee_modell.py` (gleich der Datei des Blatts) und `modell/werte.py` (gleiche Zahlen wie beim Blatt vom 16.12.2026), im Browser `site/src/modell.js`; der Rechenkern bleibt unverändert |

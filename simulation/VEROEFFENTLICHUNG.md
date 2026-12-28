@@ -6,11 +6,11 @@
 
 | Punkt | Wert |
 |:--|:--|
-| Fassung | schlanke Seite mit den Korrekturen A-01 und A-02, den Bewegungen vom 28.12.2026 und den kleinen Fehlerbehebungen dazu (`simulation/AENDERUNG_2026-12-28.md`) |
+| Fassung | schlanke Seite mit den Korrekturen A-01 und A-02, den Bewegungen vom 28.12.2026, dem festen Kasten am Handy und den Fehlerbehebungen dazu (`simulation/AENDERUNG_2026-12-28.md`) |
 | Commit | der Merge-Commit auf `main`, der den Zweig `claude/kaffee-simulation-v3-qw4zb2` enthält; nie ein Arbeitszweig |
 | Datei | **`simulation/minimal/Kaffee_Simulation_schlank.html`**, nicht `simulation/site/index.html` (alte Seite mit Fragen) |
-| Fuß der Seite | „Stand 2026-12-28 · Version 855d1f3806“ |
-| Größe und SHA-256 | 188052 Bytes, `8647080c171a5140fcc37d91700e252744484698f911812d4c28c2a928eb0530` |
+| Fuß der Seite | „Stand 2026-12-28 · Version 2c4e56d837“ |
+| Größe und SHA-256 | 188325 Bytes, `dfd224e0d33406c03a1ac295e21cad608b065c363fbbba2fc9afcb49327bfe4d` |
 
 Vorher `git fetch origin main`, `git checkout main`, `git pull --ff-only origin main`, `git rev-parse HEAD` notieren. Dann prüfen: `python3 simulation/minimal/bauen_minimal.py --pruefen` gibt „gleich“ aus (Python 3 genügt), Fuß, Größe und SHA-256 stimmen mit der Tabelle. **Stimmt etwas nicht: abbrechen und der TL melden.** Genau diese eine Datei unverändert als `index.html` hochladen, ohne zusätzliche Skripte, Analyse- oder Zähldienste.
 
@@ -42,7 +42,7 @@ Adresse, Sites-Version, Quelle und SHA-256 gleich dem Repository (ja oder nein),
 | 7 | Bewegungen | Marke im Band gleitet beim Wechsel des Bereichs ($kA$ 0,0997 W/K: „einfacher Thermobecher“); Strich im Sprachknopf rutscht zur anderen Sprache; mit „Bewegung reduzieren“ gleitet nichts und „Abspielen“ läuft in zehn Stufen |
 | 8 | Englisch | Dezimalpunkt (43.01), englische Texte; nach dem Neuladen wieder Deutsch (die Seite speichert nichts) |
 | 9 | Konsole und Netzwerk | keine Skriptfehler, keine Anfragen an fremde Server; genau eine Meldung der Inhaltssicherheitsrichtlinie (sie blockiert die Cloudflare-Einfügung) ist erwartet |
-| 10 | Platz | 1366 × 768 und 1280 × 720 alle Regler ohne Bildlauf; 390 × 844 ohne waagerechtes Scrollen |
+| 10 | Platz | 1366 × 768 und 1280 × 720 alle Regler ohne Bildlauf; 390 × 844 ohne waagerechtes Scrollen, der Kasten mit den Temperaturen bleibt beim Scrollen oben stehen |
 
 Danach zieht Claude `simulation/LIESMICH.md` und `simulation/minimal/LIESMICH.md` nach (Sites-Version, Datum, Fuß), damit dort immer steht, was online ist.
 

@@ -27,7 +27,7 @@ Maßstab: Die Bewegung muss auf dieser Seite eine Aufgabe haben und darf das Auf
 
 Zahlen, Kurven, Säulen und Griffe der Regler bekommen mit Absicht keine eigenen Übergänge: Sie zeigen Werte und müssen sofort stimmen.
 
-Im ruhenden Bild ist dadurch neu zu sehen: der Strich unter der aktiven Sprache ist kräftiger; bei $C_\mathrm{T}$ = 0 steht links im Band eine kleine blaue Marke; gesperrte Knöpfe − und + sind blasser; die Zeitangabe im Kasten hat mehr Platz; „$t$ = 45 min“ steht über den Säulen in eigener Zeile; am Handy sind „Abspielen“ und „Standardwerte“ weiter auseinander. Farben, Schrift und Anordnung sind sonst unverändert.
+Im ruhenden Bild ist dadurch neu zu sehen: der Strich unter der aktiven Sprache ist kräftiger; bei $C_\mathrm{T}$ = 0 steht links im Band eine kleine blaue Marke; gesperrte Knöpfe − und + sind blasser; die Zeitangabe im Kasten hat mehr Platz; „$t$ = 45 min“ steht über den Säulen in eigener Zeile; am Handy sind „Abspielen“ und „Standardwerte“ weiter auseinander, und der Kasten mit den Temperaturen bleibt beim Scrollen oben stehen (E1; am Laptop und Beamer unverändert). Farben, Schrift und Anordnung sind sonst unverändert.
 
 ## 3 Proben „Halten“ und „Menü“
 
@@ -69,7 +69,7 @@ Bekannt und nicht geändert: Bei doppelter Schriftgröße (nur Text, 390 px) rag
 
 | Nr. | Frage | Empfehlung |
 |:--|:--|:--|
-| E1 | Am Handy den Kasten mit den Temperaturen oben stehen lassen? Heute ist die Differenz beim Einstellen von Milchtemperatur, Milchmenge und $kA$ nicht im Bild, genau das verlangt g4. Zwei Zeilen Stil, an einer Kopie geprüft, am Laptop ändert sich nichts. | ja |
+| E1 | Am Handy den Kasten mit den Temperaturen oben stehen lassen? Vorher war die Differenz beim Einstellen von Milchtemperatur, Milchmenge und $kA$ nicht im Bild, genau das verlangt g4. | **eingebaut** am 28.12.2026. Auf die Frage, ob der Pull Request mit dem festen Kasten geöffnet werden soll, antwortete die TL: „bitte online stellen“. Zurücknehmen: eine Regel in `schlank.css`. |
 | E2 | Zugabe auch später als $t$ erlauben? Dann zeigt die Seite den schwarzen Kaffee (72 °C nach 10 min, 51,51 °C nach 45 min). | erst nach dem Testlauf entscheiden, „Zugabe höchstens $t$“ war Wunsch der TL |
 | E3 | Prüfadresse `waermeuebertragung-kaffee-pruefung` zeigt noch die Fassung vom 08.11. mit anderen Zahlen als das Blatt | abschalten |
 | E4 | Probe „Menü“ (Auswahl der Alltagsvergleiche) einbauen? | erst ansehen; im Zweifel weglassen (G1) |
@@ -80,13 +80,13 @@ Bekannt und nicht geändert: Bei doppelter Schriftgröße (nur Text, 390 px) rag
 | Test | Ergebnis am 28.12.2026 |
 |:--|:--|
 | `minimal_test.js` (Laptop und Handy; 63 bisherige und die neuen Prüfungen zu den Behebungen) | 96 von 96 |
-| `bewegung_test.js` (neu: drei Bewegungen mit Maus, Finger und Tastatur, reduzierte Bewegung, Wischen am Handy, Kontrastmodus, neun Bildschirmgrößen, axe-core in den Zwischenzuständen) | 108 von 108 |
+| `bewegung_test.js` (neu: drei Bewegungen mit Maus, Finger und Tastatur, reduzierte Bewegung, Wischen am Handy, Kontrastmodus, neun Bildschirmgrößen, axe-core in den Zwischenzuständen) | 119 von 119 |
 | `webkit_test.js` (neu: Bewegungen, Zahlenfelder und Anordnung in WebKit, dem Unterbau von Safari) | 16 von 16 |
 | `a4_browser.js` (Tastatur, Kontraste, CSP, Speicher, Netz; reduzierte Bewegung auf Stufen umgestellt) | 15 von 15 |
 | `a2_vergleich.py`, `a3_physik.py` | bestanden (61 049 Einstellungen gegen die Differentialgleichung), 10 von 10 |
 | `test_kern.py`, `test_texte.py`, `browsertest.js` (frühere Seite, unverändert) | 34 von 34, 16 von 16, 107 von 107 |
 | `probe/probe_test.js` (Halten und Menü) | 57 von 57 |
-| Bau | „gleich“ bei `--pruefen`; 188052 Bytes (vorher 173 980) |
+| Bau | „gleich“ bei `--pruefen`; 188325 Bytes (vorher 173 980) |
 
 Gegenprobe zu den Tests: Zehn absichtlich eingebaute Fehler (zum Beispiel eingefrorene Zeitlinie, starre Säulen, Wischen ohne Zurückstellen) werden alle bemerkt. Dazu 780 zufällige Bedienschritte mit 156 Vergleichen gegen eine frische Seite: keine Abweichung. Die Fassung wurde in zwei Runden von unabhängigen Prüfern angegriffen; ihre bestätigten Befunde sind behoben oder stehen in den Abschnitten 5 und 6.
 

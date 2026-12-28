@@ -6,7 +6,7 @@
 
 ## 1 Geprüfter Stand
 
-Zweig `claude/kaffee-simulation-v3-qw4zb2` (vorher `git fetch origin claude/kaffee-simulation-v3-qw4zb2`, dann `git checkout claude/kaffee-simulation-v3-qw4zb2`; ist er schon gemergt, `main`). Fuß der Seite: „Stand 2026-12-28 · Version 855d1f3806“. Notiere den Commit (`git rev-parse HEAD`) und den SHA-256 von `simulation/minimal/Kaffee_Simulation_schlank.html`; beides gehört in den Bericht. Arbeite auf einem eigenen Zweig (zum Beispiel `codex/x7-schlank`) und öffne am Ende einen Pull Request nach `main`, der nur neue Dateien enthält (Bericht und Skripte). Nichts veröffentlichen.
+Zweig `claude/kaffee-simulation-v3-qw4zb2` (vorher `git fetch origin claude/kaffee-simulation-v3-qw4zb2`, dann `git checkout claude/kaffee-simulation-v3-qw4zb2`; ist er schon gemergt, `main`). Fuß der Seite: „Stand 2026-12-28 · Version 2c4e56d837“. Notiere den Commit (`git rev-parse HEAD`) und den SHA-256 von `simulation/minimal/Kaffee_Simulation_schlank.html`; beides gehört in den Bericht. Arbeite auf einem eigenen Zweig (zum Beispiel `codex/x7-schlank`) und öffne am Ende einen Pull Request nach `main`, der nur neue Dateien enthält (Bericht und Skripte). Nichts veröffentlichen.
 
 ## 2 Ziel der Seite
 

@@ -14,6 +14,8 @@
 @media (min-width: 481px) and (max-width: 699px) { .kern { grid-template-columns: repeat(3, minmax(0, 1fr)); } .kern .zeit { grid-column: 1 / -1; border-right: 0; border-bottom: 1px solid var(--linie-fein); } }
 @media (min-width: 1024px) { .kern .zeit { font-size: 1.3rem; } }
 @media (max-width: 480px) { .kern .zeit { display: block; grid-column: 1 / -1; padding: 4px 8px; font-size: 1rem; } #w1 { color: var(--k1-text); } }   /* kleinere Zahl: dunkleres Hellbraun für Kontrast 4,5 */
+/* Handy: Der Kasten bleibt beim Scrollen oben stehen, sonst sieht man beim Einstellen der Regler kein Ergebnis (Entscheidung E1) */
+@media (max-width: 899px) { .kern { position: sticky; top: 0; z-index: 6; background: var(--karte); } html { scroll-padding-top: 110px; } }
 @media (min-width: 1024px) { .buehne { position: static; max-height: none; overflow: visible; } }
 .reihe { display: grid; grid-template-columns: minmax(0, 1fr); }
 .saeulen-feld { padding: 6px 12px 0; border-top: 1px solid var(--linie-fein); }
