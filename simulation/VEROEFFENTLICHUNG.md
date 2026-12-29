@@ -35,11 +35,13 @@ Ohne KI, im Browser: Repository `kaffee-simulation` auf github.com öffnen, „A
 
 | Schritt | Wer | Stand |
 |:--|:--|:--|
-| Öffentliches Repository anlegen | TL | erledigt am 28.12.2026, aber mit falschem Namen (ein Link ist hineingerutscht) |
-| Seite auf den Zweig `main` legen | Claude | erledigt am 28.12.2026 (Commit `5eb3c6f`), bytegleich mit dem Bau |
-| Repository in **`kaffee-simulation`** umbenennen: „Settings“, „General“, „Repository name“, „Rename“. Erst danach drucken, der Name ist Teil der Adresse im QR-Code. | TL | offen |
+| Repository `kaffee-simulation` anlegen | TL | erledigt am 29.12.2026, zunächst privat |
+| Seite hochladen, Zweig `main` (gleicher Stand auf `gh-pages`) | Claude | erledigt am 29.12.2026 (Commit `e101482`), bytegleich mit dem Bau |
+| Repository öffentlich stellen: „Settings“, „General“, ganz unten „Danger Zone“, „Change visibility“, „Change to public“ | TL | offen |
 | Seite freischalten: „Settings“, „Pages“, „Deploy from a branch“, Zweig `main`, Ordner `/ (root)`, „Save“ | TL | offen |
 | Live-Abnahme (Abschnitt 5) | Claude | offen |
+
+Ein erster Versuch vom 28.12.2026 liegt in einem Repository mit falschem Namen (`kaffee-simulationhttps-github.com-…`). Es wird nicht gebraucht, die TL kann es löschen.
 
 ## 5 Live-Abnahme (Claude, danach in `simulation/LIVE_ABNAHME.md`)
 

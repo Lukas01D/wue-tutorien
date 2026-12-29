@@ -50,7 +50,7 @@ Vor den Browsertests einmal `cd simulation/tests && npm ci`.
 | Wo | Fassung |
 |:--|:--|
 | frühere Adresse bei ChatGPT Sites (Sites-Version 5, seit 12.11.2026) | Version b5d8b9e52e, SHA-256 `5ffb4424171c40c4…` |
-| in diesem Ordner | „Stand 2026-12-28 · Version 97dfa904e0“, SHA-256 `b83f33370981e028…`; für <https://lukas01d.github.io/kaffee-simulation/>. Stand 28.12.2026: Die Datei liegt auf GitHub; die Adresse öffnet sich, sobald das Repository umbenannt und die Seite freigeschaltet ist (`VEROEFFENTLICHUNG.md`, Abschnitt 4). |
+| in diesem Ordner | „Stand 2026-12-28 · Version 97dfa904e0“, SHA-256 `b83f33370981e028…`; für <https://lukas01d.github.io/kaffee-simulation/>. Stand 29.12.2026: Die Datei liegt auf GitHub; die Adresse öffnet sich, sobald das Repository öffentlich und die Seite freigeschaltet ist (`VEROEFFENTLICHUNG.md`, Abschnitt 4). |
 
 ## Nach der Messung im Januar
 
