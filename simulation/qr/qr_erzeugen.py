@@ -1,15 +1,17 @@
 # -*- coding: utf-8 -*-
 """QR-Code der Kaffee-Simulation: nur die Adresse der Seite, ohne Kurslink (Entscheidung der TL zu A10, 08.11.2026).
 
+Seit 28.12.2026 zeigt er auf die GitHub-Seite (Entscheidung V4 der TL). Der frühere QR-Code (Adresse bei ChatGPT Sites) ist damit ersetzt.
+
 Aufruf: python3 simulation/qr/qr_erzeugen.py   (braucht segno; prüft das Ergebnis mit OpenCV, falls installiert)
 Ausgabe: QR_Kaffee_Simulation.svg (für Folien, beliebig skalierbar) und QR_Kaffee_Simulation.png (etwa 1200 px, für Tafelbild oder Druck).
-Schwarz auf Weiß, Fehlerkorrektur M, Ruhezone 4 Module. Die Adresse bleibt bei der Veröffentlichung von Fassung 3 gleich.
+Schwarz auf Weiß, Fehlerkorrektur M, Ruhezone 4 Module. Ausdruck: mindestens 2 cm Kantenlänge, weißer Rand gehört dazu.
 """
 import os
 
 import segno
 
-ADRESSE = "https://waermeuebertragung-kaffee.qarri196.chatgpt.site/"
+ADRESSE = "https://lukas01d.github.io/kaffee-simulation/"
 HIER = os.path.dirname(os.path.abspath(__file__))
 NAME = os.path.join(HIER, "QR_Kaffee_Simulation")
 

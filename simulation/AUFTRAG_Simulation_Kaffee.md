@@ -1,5 +1,7 @@
 # Auftrag: Simulation „Kaffee mit Milch“ als eigene Website
 
+> Vermerk vom 28.12.2026 (Claude): Der Auftrag vom 04.11.2026 ist **abgeschlossen**; die Seite ist seit dem 06.11.2026 online, gebaut wird seitdem durch Claude; veröffentlicht wurde bis 12.11.2026 durch Codex über ChatGPT Sites, **seit 28.12.2026 über GitHub Pages** (Entscheidung V4, `VEROEFFENTLICHUNG.md`; die Angaben zu Sites unten gelten nicht mehr). Wer weiterarbeitet, beginnt mit `simulation/LIESMICH.md` (was online ist, welche Dateien gelten, was offen ist). Die Regeln unten (die TL entscheidet, keine Gedankenstriche, Rechenkern unverändert) gelten weiter.
+
 > Stand 04.11.2026, geschrieben im Projekt-Chat für die Tutoriumsleitung (TL, Lukas). Gilt für Claude (Cloud-Sitzung von Claude Code) und Codex. Deutsch, keine Gedankenstriche (– oder —), stattdessen Komma, Punkt, Doppelpunkt oder Klammern. Die TL entscheidet, ihr empfehlt klar.
 
 ## Ziel

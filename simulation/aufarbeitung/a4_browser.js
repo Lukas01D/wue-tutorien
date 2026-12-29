@@ -13,6 +13,7 @@ fs.mkdirSync(BILDER, { recursive: true });
 const erg = [];
 const pruefe = (name, ok, info) => erg.push([name, !!ok, info || '']);
 const setze = (p, id, v) => p.$eval('#rr-' + id, (e, v) => { e.value = v; e.dispatchEvent(new Event('input')); }, v);
+const standard = async p => { await p.focus('#knopf-blatt'); await p.keyboard.press('Enter'); };
 const feld = async (p, id, v) => { await p.fill('#rf-' + id, v); await p.press('#rf-' + id, 'Enter'); };
 
 // Kontrast nach WCAG aus zwei CSS-Farben „rgb(r, g, b)“
@@ -71,7 +72,7 @@ const kontrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y
     const nachPfeil = await p.$eval('#rr-t', e => e.value), kasten = await p.textContent('#kern-zeit');
     pruefe('Tastatur: Pfeil rechts am Zeitregler setzt 46 min, Kasten folgt', nachPfeil === '46' && kasten.includes('46'), nachPfeil + ' | ' + kasten);
     pruefe('Sichtbarer Fokus am Schieber (Umriss)', !fokus.startsWith('none') && parseFloat(fokus.split(' ')[1]) >= 2, fokus);
-    await p.click('#knopf-blatt');
+    await standard(p);
 
     // Kontrast der Kurven und Säulen gegen die Karte (WCAG 1.4.11: mindestens 3 für Grafik)
     const farben = await p.evaluate(() => {
@@ -107,7 +108,7 @@ const kontrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y
     pruefe('Keine Netzanfragen, keine Skriptfehler', anfragen.length === 0 && fehler.length === 0, anfragen.concat(fehler).join('; '));
 
     // Fall „Mischung kälter als der Raum“: abgegebene Wärme negativ
-    await p.click('#knopf-blatt');
+    await standard(p);
     await setze(p, 'VK_ml', 50); await setze(p, 'thK0', 60); await setze(p, 'thM', 2); await setze(p, 'thU', 30);
     const zahlen = await p.$$eval('#saeulen text.zahl', l => l.map(x => x.textContent));
     const hoehen = await p.$$eval('#saeulen rect.saeule1, #saeulen rect.saeule2', l => l.map(x => Number(x.getAttribute('height'))));
@@ -117,7 +118,7 @@ const kontrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y
       true, 'Säulen: ' + zahlen.join(' | ') + '; Höhen ' + hoehen.join(', ') + '; Titel „' + titel.trim() + '“; Kasten ' + kern.replace(/\s+/g, ' ').trim());
 
     // Kurven bleiben im Diagramm, auch wenn die Mischung sehr kalt wird (50 ml Kaffee, 200 ml Milch 2 °C, Raum 20 °C, t = 180 min)
-    await p.click('#knopf-blatt');
+    await standard(p);
     await setze(p, 'VK_ml', 50); await setze(p, 'VM_ml', 200); await setze(p, 'thM', 2); await setze(p, 't', 180); await setze(p, 'tZ', 180);
     const lage = await p.evaluate(() => {
       const achse = [...document.querySelectorAll('#dia line.achse')].find(l => l.getAttribute('y1') === l.getAttribute('y2'));
@@ -135,15 +136,18 @@ const kontrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y
     await ctx.close();
   }
 
-  // 2 Reduzierte Bewegung: Abspielen springt ans Ende
+  // 2 Reduzierte Bewegung: Abspielen zeigt zehn Standbilder statt eines Films (bis 12.11.2026: sofort das Ende, der Knopf
+  // tat dann nichts Sichtbares, weil die Seite schon am Ende steht)
   {
     const ctx = await b.newContext({ viewport: { width: 1366, height: 768 }, reducedMotion: 'reduce' });
     const p = await ctx.newPage();
     await p.goto(DATEI);
     await p.click('#abspielen');
-    await p.waitForTimeout(300);
-    pruefe('Reduzierte Bewegung: Abspielen zeigt sofort das Ende, keine verdeckte Zukunft', (await p.$$('#dia .zukunft')).length === 0 &&
-      (await p.textContent('#kern')).includes('43,01') && (await p.textContent('#abspielen')) === 'Abspielen');
+    await p.waitForTimeout(900);
+    const stufe = await p.textContent('#kern-zeit');
+    await p.waitForFunction(() => document.getElementById('abspielen').textContent === 'Abspielen', null, { timeout: 9000 });
+    pruefe('Reduzierte Bewegung: Abspielen läuft in Stufen (nach 0,9 s bei 4,5 min) und endet bei t, keine verdeckte Zukunft', stufe === 'nach 4,5 min' &&
+      (await p.$$('#dia .zukunft')).length === 0 && (await p.textContent('#kern')).includes('43,01'), stufe);
     await ctx.close();
   }
 

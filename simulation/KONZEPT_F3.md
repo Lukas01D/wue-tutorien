@@ -1,5 +1,7 @@
 # Konzept Fassung 3: Kaffee-Simulation, schlank und passend zum Blatt Fassung 3
 
+> Vermerk vom 28.12.2026 (Claude): **historisch.** Beschreibt Fassung 3 mit Fragen und Aufträgen (`simulation/site/`), online vom 08. bis 11.11.2026. „Schlank“ meint hier Fassung 3 gegenüber Fassung 2, nicht die heutige schlanke Seite. Heute gilt die schlanke Seite in `simulation/minimal/`, Einstieg `simulation/LIESMICH.md`.
+
 > Stand 08.11.2026, Claude (Cloud-Sitzung, Zweig `claude/kaffee-simulation-v3-qw4zb2`). Auftrag: Startprompt Fassung 3 der TL mit Startpaket vom 08.11.2026. Grundlagen: Blatt, Lösung und Hinweise Fassung 3, Entscheidungsvorlage B01 bis B24 (Fassung 3), `werte.py`, unverändertes `kaffee_modell.py`, Dossiers L1 und L2, Entwürfe A, B, C und Variante 0 (`simulation/DESIGN_ENTWUERFE.md` auf `claude/simulation-design-assignment-w01on3`). Der **Hauptteil (Abschnitte 1 bis 7) ist die Entscheidungsgrundlage**; die Anhänge A bis D sind Nachschlagematerial. Jede Gestaltungsentscheidung mit Quelle steht zusätzlich in `simulation/ENTSCHEIDUNGEN_F3.md`. **Fragen an Lukas: Abschnitt 7 (D1 bis D10).**
 
 > **Nachtrag 08.11.2026 nach dem Konzeptstopp:** Die TL hat entschieden: D1 bis D10 wie empfohlen; T1 Vertiefung als „nach dem Tutorium oder zu Hause“ kennzeichnen (Auftrag 1 deckt sich mit der Austrittsfrage); T2 Pflichtweg durchgehend 01 bis 04; T3 Grund Pflicht per Tipp, Freitext freiwillig. Stellen mit *(T1)*, *(T2)* sind angepasst; Beleg in `ENTSCHEIDUNGEN_F3.md`, Abschnitt 2a.

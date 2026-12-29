@@ -1,5 +1,7 @@
 # Baubericht Fassung 3: Kaffee-Simulation, schlank
 
+> Vermerk vom 28.12.2026 (Claude): **historisch.** Bericht zu Fassung 3 mit Fragen und Aufträgen (`simulation/site/`), online vom 08. bis 11.11.2026. Abschnitt 8 „Offen“ ist überholt: Für die Messung im Januar gilt `simulation/minimal/LIESMICH.md`, Abschnitt „Nach der Messung“; der Text für die Hinweise ist durch die Hinweise vom 16.12.2026 ersetzt; V1 (zuerst privat) ist durch Regel R1 ersetzt. Heute gilt die schlanke Seite in `simulation/minimal/`, Einstieg `simulation/LIESMICH.md`.
+
 > Bau durch Claude am 08.11.2026 auf dem Zweig `claude/kaffee-simulation-v3-qw4zb2` (von `main`, 7b235ca) nach `simulation/KONZEPT_F3.md` mit den Entscheidungen der TL vom 08.11.2026 (D1 bis D10 wie empfohlen, T1 bis T3; Beleg `simulation/ENTSCHEIDUNGEN_F3.md`). Fassung 2 (Bau vom 06.11.2026, `simulation/BAU_BERICHT.md`) ist damit in `simulation/site/` ersetzt; ihre Berichte und Prüfungen bleiben als Archiv im Repository. **Status: gebaut, in Chromium geprüft und von Codex unabhängig geprüft (X6, „mit Änderungen“, vier Befunde); alle vier Befunde übernommen und mit Tests belegt (`simulation/X6_ANTWORT.md`). Bereit für den Pull Request.**
 
 ## 1 Stand

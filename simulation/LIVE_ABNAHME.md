@@ -1,5 +1,25 @@
 # Live-Abnahme der Kaffee-Simulation
 
+> **Seit 28.12.2026 (Entscheidung V4 der TL)** wird die Seite über GitHub veröffentlicht: <https://lukas01d.github.io/kaffee-simulation/>. Online seit 29.12.2026, Abnahme direkt hierunter. Alles darunter betrifft die früheren Adressen bei ChatGPT Sites.
+>
+> **Stand 28.12.2026 (Claude):** Unter der damaligen Hauptadresse <https://waermeuebertragung-kaffee.qarri196.chatgpt.site/> ist die schlanke Seite online, **Sites-Version 5**, Fuß „Stand 2026-11-12 · Version b5d8b9e52e“. HTTP-Abgleich am 28.12.2026 bestanden: 173 943 Bytes, ohne die bekannte Cloudflare-Einfügung (1 114 Bytes, L1) 172 829 Bytes, bytegleich mit `simulation/minimal/Kaffee_Simulation_schlank.html` auf `main` (SHA-256 `5ffb4424…c034`). Der QR-Code führt genau dorthin. Die Prüfadresse `waermeuebertragung-kaffee-pruefung` zeigt noch Fassung 3 vom 08.11. (30 ml Milch, 60 min) und passt nicht mehr zum Blatt. Gerätetest der schlanken Seite (iPhone, Android, Beamer): noch nicht gemeldet. Die Abschnitte unten sind die Abnahmen in der Reihenfolge ihrer Entstehung, nicht der heutige Stand.
+
+## GitHub-Seite, Fassung vom 28.12.2026 (29.12.2026, Claude)
+
+Geprüft am 29.12.2026 gegen 13:15 Uhr (Berlin) unter <https://lukas01d.github.io/kaffee-simulation/> mit curl und Chromium (1366 × 768, 1280 × 720, 390 × 844), nach der Liste in `VEROEFFENTLICHUNG.md`, Abschnitt 5. **Ergebnis: bestanden, 27 von 27 Prüfungen.**
+
+| Prüfpunkt | Ergebnis |
+|:--|:--|
+| Datei | bestanden: HTTP 200, 189091 Bytes, SHA-256 `b83f33370981e028…`, bytegleich mit `simulation/minimal/Kaffee_Simulation_schlank.html`; GitHub fügt nichts ein. Fuß „Version 97dfa904e0“ |
+| Adresse und QR-Code | bestanden: Der QR-Code in `simulation/qr/` ergibt genau diese Adresse; `http://` und die Adresse ohne Schrägstrich leiten richtig weiter |
+| Werte des Blatts | bestanden: 43,01 °C, 36,31 °C, 6,69 K; Säulen 15,50, 23,82 und 8,31 kJ; Milch 63,2 °C 0,00 K, dazu Zugabe 20 min 0,39 K |
+| Bedienung | bestanden: zehn Regler, Standardwerte, Tassenwärmer höchstens 14,5 W, Abspielen und Anhalten, Englisch, nach dem Neuladen Deutsch |
+| Bewegung reduziert | bestanden: Abspielen in Stufen |
+| Platz | bestanden: alles ohne Bildlauf bei 1366 × 768 und 1280 × 720; am Handy kein waagerechtes Scrollen, Kasten bleibt oben |
+| Konsole und Netzwerk | bestanden: keine Meldung, keine Anfragen an fremde Server |
+
+Noch offen: Gerätetest durch die TL (`ABNAHME_IPHONE.md`).
+
 ## Fassung 3 (08.11.2026, Claude)
 
 > Claude, 08.11.2026 gegen 22:15 Uhr (Berlin), aus der Cloud-Umgebung ohne Anmeldung: Abruf mit curl und Bedienung in Chromium über Playwright (1366 × 768, 1280 × 720, 390 × 844). Adresse laut Nachweis von Codex (`simulation/VEROEFFENTLICHUNG_NACHWEIS.md` auf `codex/kaffee-f3-veroeffentlichung`, af3e334): <https://waermeuebertragung-kaffee-pruefung.qarri196.chatgpt.site/>. Die Prüf-Site war zunächst privat (V1) und ist seit 22:09 Uhr auf Anweisung der TL („beide öffentlich für alle sichtbar bitte“) öffentlich; geprüft wurde deshalb die öffentliche Prüf-Site. Fassung 2 unter `waermeuebertragung-kaffee` ist unverändert und wurde nicht geprüft.
@@ -85,3 +105,7 @@ Geprüft von Claude im Chrome der TL (Fenster 1366 × 640) auf https://waermeueb
 | 9 | Platz | im Fenster 1366 × 640 reichen die Regler bis 736 px, die Bänder brauchen Bildlauf; Codex meldet bei 1280 × 720 etwa 15 px |
 
 Folge: Anordnung für niedrige Fenster nachgebessert (Zweig `claude/kaffee-schlank-abnahme`: Knöpfe nebeneinander, Säulen etwas kleiner, Diagramm bei Fenstern unter 700 px Höhe mindestens 200 px). Danach passt alles bei 1280 × 720 und 1366 × 768 ohne Bildlauf, bei 1366 × 640 fehlen noch etwa 40 px. Neue Veröffentlichung nach Merge nötig.
+
+## Schlanke Seite, Sites-Version 5 (Nachtrag vom 12.11.2026, Befund A-04 der Aufarbeitung)
+
+Claude hat Sites-Version 5 (Quelle Merge von PR #16) in der Nacht zum 12.11.2026 im Chrome der TL geprüft: Fuß „Stand 2026-11-12 · Version b5d8b9e52e“ gleich der Datei auf `main`, Werte des Blatts, Abspielen, Tassenwärmer und Englisch wie bei Version 4. Die Einzelergebnisse stehen nur im Chatverlauf und wurden damals nicht hier eingetragen (INFERRED). Belegt ist die Gleichheit der Datei: Die Prüfsumme im Nachweis von Codex (`VEROEFFENTLICHUNG_NACHWEIS.md`, Abschnitt „Nachbesserung“) ist gleich der Prüfsumme des Baus auf `main` (`aufarbeitung/ergebnisse/a5_bau.txt`, CONFIRMED). Die nächste Veröffentlichung (Behebung A-01 und A-02) bekommt wieder eine vollständige Live-Abnahme mit Tabelle.

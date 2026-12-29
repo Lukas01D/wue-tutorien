@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta http-equiv="Content-Security-Policy" content="{{CSP}}">
 <meta name="theme-color" content="#f6f3ea">
+<meta name="color-scheme" content="only light">
 <title>Kaffee mit Milch: Simulation</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fffdf8' stroke='%231c1f24' stroke-width='3'/%3E%3Ctext x='5' y='22' font-size='14' font-family='monospace' fill='%231c1f24'%3ET5%3C/text%3E%3C/svg%3E">
 <style>{{CSS}}</style>
@@ -15,16 +16,16 @@
 <header class="kopf">
   <span class="kopf-marke" aria-hidden="true">T5</span>
   <div><p class="kopf-zeile" data-t="kopf_zeile"></p><h1 class="kopf-titel" data-t="kopf_titel"></h1></div>
-  <button type="button" class="sprache" id="sprache"><span data-t="sprache_knopf"></span></button>
+  <button type="button" class="sprache" id="sprache"><span class="sp-text"><span data-t="sprache_knopf"></span><i aria-hidden="true"></i></span></button>
 </header>
 <main class="seite" id="inhalt">
   <section class="buehne" id="buehne" aria-labelledby="dia-titel">
     <h2 class="nur-leser" id="dia-titel" data-t="dia_titel"></h2>
     <div class="kern" id="kern">
       <div class="zeit" id="kern-zeit"></div>
-      <div><span class="lab" data-t="schlank_t1"></span><span class="wert" id="w1"></span></div>
-      <div><span class="lab" data-t="schlank_t2"></span><span class="wert" id="w2"></span></div>
-      <div><span class="lab" data-t="schlank_diff"></span><span class="wert diff" id="wd"></span></div>
+      <div><span class="lab" data-t="schlank_t1"></span> <span class="wert" id="w1"></span></div>
+      <div><span class="lab" data-t="schlank_t2"></span> <span class="wert" id="w2"></span></div>
+      <div><span class="lab" data-t="schlank_diff"></span> <span class="wert diff" id="wd"></span></div>
     </div>
     <p class="kernsatz" id="kernsatz" hidden></p>
     <div class="reihe">
@@ -35,6 +36,7 @@
       <div class="saeulen-feld">
         <p class="saeulen-titel" id="saeulen-titel"></p>
         <svg id="saeulen" class="saeulen" viewBox="0 0 250 176" width="250" height="176" role="img"></svg>
+        <p class="saeulen-hinweis leise klein" id="saeulen-hinweis" data-t="schlank_saeulen_negativ" hidden></p>
         <div class="knoepfe">
           <button type="button" class="knopf knopf-haupt" id="abspielen"></button>
           <button type="button" class="knopf" id="knopf-blatt" data-t="schlank_knopf_standard"></button>

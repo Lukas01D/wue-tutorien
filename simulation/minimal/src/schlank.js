@@ -3,6 +3,8 @@
 // Bausteine mit „// aus oberflaeche.js“ setzt bauen_minimal.py unverändert aus simulation/site/src/oberflaeche.js ein.
 // Gegenüber der Hauptseite: Zeit t bis 180 min unabhängig von der Zugabe (Zugabe höchstens t), Tasse 2 kühlt nach der Milch
 // weiter ab, dazu Kaffeemenge und Wärmekapazität der Tasse. Bei C_T = 0 und t = t_Z rechnet die Seite genau wie die Hauptseite.
+// Bewegung (Auftrag der TL vom 28.12.2026): Fortschritt im Knopf „Abspielen“, gleitende Marke im Band der Vergleiche, Strich im
+// Sprachknopf. Gründe und Maße: simulation/AENDERUNG_2026-12-28.md.
 (function () {
   "use strict";
   const SVGNS = "http://www.w3.org/2000/svg";
@@ -45,6 +47,13 @@
   const zuLog = (r, v) => 1000 * Math.log(v / r.min) / Math.log(r.max / r.min);
   const ausLog = (r, s) => r.min * Math.pow(r.max / r.min, s / 1000);
   const runde = (r, v) => Number(v.toFixed(r.stellen));
+  // Zahl im Feld: getippte Zwischenwerte (5,98 W oder 17,4 min) mit bis zu zwei Stellen mehr. Stünde dort der gerundete Wert,
+  // würde die Seite beim Verlassen des Felds mit ihm weiterrechnen. kA zeigt immer vier Stellen wie das Blatt.
+  function feldText(r, v) {
+    let n = r.stellen;
+    while (!r.log && n < r.stellen + 2 && Math.abs(Number(v.toFixed(n)) - v) > 1e-9) n++;
+    return zahl(v, n);
+  }
   const blatt = () => ({ t: STANDARD.tZ, tZ: STANDARD.tZ, thM: STANDARD.thM, VM_ml: STANDARD.VM_ml, thK0: STANDARD.thK0, VK_ml: STANDARD.VK_ml, QW: 0,
                          thU: STANDARD.thU, kA: KA_BLATT, CT: 0 });
   // Zustand in der Form, die die übernommenen Bausteine erwarten (Säulen mit Zahlen)
@@ -52,6 +61,11 @@
   let L = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "de";
   let tJetzt = S.e.t;      // angezeigter Zeitpunkt in min (0 bis t); beim Abspielen läuft er von 0 bis t
   let lauf = 0;            // laufende Wiedergabe (requestAnimationFrame), 0 = keine
+  let wunsch = { tZ: S.e.tZ, QW: S.e.QW }, gezeigt = Object.assign({}, wunsch);      // selbst gewählt und angezeigt; beide hängen von anderen Reglern ab
+  let D = null;            // Maßstab und bewegliche Teile des gezeichneten Diagramms
+  const ruhig = () => !!window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Beschriftung eines Knopfs mit Füllung: data-text steht noch einmal weiß auf der Füllung (CSS ::after), vorgelesen wird aria-label
+  function beschrifte(k, text) { if (k.dataset.text !== text) { k.textContent = k.dataset.text = text; k.setAttribute("aria-label", text); } }
 
   //@@BAUSTEINE@@
 
@@ -90,9 +104,9 @@
       d.innerHTML = '<p class="name" id="rn-' + r.id + '"></p>' +
         (r.vergleich && DESIGN === "1" ? '<p class="vergleich" id="rv-' + r.id + '" aria-hidden="true"></p><span class="umbruch"></span>' : "") +
         '<button type="button" class="pm" id="rminus-' + r.id + '">−</button>' +
-        '<div class="lineal"><input type="range" id="rr-' + r.id + '" aria-labelledby="rn-' + r.id + '"' + (r.vergleich && DESIGN === "2" ? ' aria-describedby="rbx-' + r.id + '"' : "") + '>' +
+        '<div class="lineal"><input type="range" autocomplete="off" id="rr-' + r.id + '" aria-labelledby="rn-' + r.id + '"' + (r.vergleich && DESIGN === "2" ? ' aria-describedby="rbx-' + r.id + '"' : "") + '>' +
         '<div class="skala" aria-hidden="true" id="rs-' + r.id + '"></div>' +
-        (r.vergleich && DESIGN === "3" ? '<div class="band" aria-hidden="true" id="rband-' + r.id + '"></div><p class="band-text" aria-hidden="true" id="rbl-' + r.id + '"></p>' : "") + '</div>' +
+        (r.vergleich && DESIGN === "3" ? '<div class="band" aria-hidden="true" id="rband-' + r.id + '"><i></i></div><p class="band-text" aria-hidden="true" id="rbl-' + r.id + '"><span></span></p>' : "") + '</div>' +
         '<button type="button" class="pm" id="rplus-' + r.id + '">+</button>' +
         '<input class="feld" id="rf-' + r.id + '" inputmode="decimal" autocomplete="off">' +
         (r.vergleich && DESIGN === "2" ? '<div class="bereich" id="rb-' + r.id + '"><p class="bereich-kopf"><b id="rbt-' + r.id + '"></b><span class="zahl" id="rbz-' + r.id + '"></span></p><p class="bereich-text" id="rbx-' + r.id + '"></p></div>' : "") +
@@ -102,28 +116,77 @@
       if (r.log) { ein.min = 0; ein.max = 1000; ein.step = 1; } else { ein.min = r.min; ein.step = r.schritt; }
       ein.addEventListener("input", () => setze(r, r.log ? runde(r, ausLog(r, Number(ein.value))) : Number(ein.value), false));
       ein.addEventListener("change", () => ansage());
+      // Wer mit dem Finger über einen Schieber scrollt, verstellt ihn, bevor der Browser das Scrollen erkennt (pointercancel).
+      // Dann alles zurückstellen: den Wert, die gemerkten Wünsche und beim Abspielen auch die Stelle
+      let vorher = null;
+      ein.addEventListener("pointerdown", () => {
+        if (document.activeElement && document.activeElement.classList.contains("feld")) document.activeElement.blur();      // getippte, noch offene Zahl zuerst übernehmen
+        vorher = { wert: S.e[r.id], wunsch: Object.assign({}, wunsch), t: tJetzt, lief: lauf > 0 };
+      });
+      ein.addEventListener("pointercancel", () => {
+        const a = vorher;
+        vorher = null;
+        if (!a || a.wert === S.e[r.id]) return;
+        setze(r, a.wert, false);
+        wunsch = a.wunsch; aktualisiere();
+        if (a.t < S.e.t) { tJetzt = a.t; if (a.lief) abspielen(); else { knopfZeigen(); zeigen(); } }
+      });
       const schritt = (v, vz) => r.log ? runde(r, v * Math.pow(1.05, vz)) : v + vz * r.schritt;
-      $("rminus-" + r.id).addEventListener("click", () => { setze(r, schritt(S.e[r.id], -1), true); });
-      $("rplus-" + r.id).addEventListener("click", () => { setze(r, schritt(S.e[r.id], 1), true); });
+      for (const [k, vz] of [[$("rminus-" + r.id), -1], [$("rplus-" + r.id), 1]]) k.addEventListener("click", () => {
+        if (k.getAttribute("aria-disabled") !== "true") setze(r, schritt(S.e[r.id], vz), true);
+      });
+      let frisch = false;                    // Feld gerade betreten oder Eingabe gerade übernommen
       const ausFeld = () => {
         const x = liesZahl(feld.value);
         if (isNaN(x) || x < r.min || x > obergrenze(r)) {
           feld.setAttribute("aria-invalid", "true");
-          $("rm-" + r.id).textContent = F("r_falsch", { min: zahl(r.min, r.stellen > 1 ? 2 : r.stellen), max: zahl(obergrenze(r), r.stellen > 1 ? 2 : r.stellen) });
+          $("rm-" + r.id).textContent = F("r_falsch", { min: zahl(r.min, r.stellen > 1 ? 2 : r.stellen), max: r.log ? zahl(r.max, 2) : feldText(r, obergrenze(r)) });
           return;
         }
         feld.removeAttribute("aria-invalid"); $("rm-" + r.id).textContent = "";
+        frisch = true;
+        if (r.id in wunsch) wunsch[r.id] = x;      // auch wenn genau der gerade angezeigte, begrenzte Wert getippt wurde
         setze(r, x, true);
       };
       feld.addEventListener("change", ausFeld);
+      // Das erste Antippen markiert den alten Wert, Tippen ersetzt ihn; ein zweites setzt die Schreibmarke. Ohne Zeitgeber:
+      // Ein verspätetes Markieren träfe sonst schon getippte Ziffern („63,2“ würde zu „3,2“).
+      feld.addEventListener("focus", () => { frisch = true; });
+      feld.addEventListener("input", () => { frisch = false; });
+      let x0 = 0;
+      feld.addEventListener("pointerdown", ev => { x0 = ev.clientX; });
+      feld.addEventListener("click", ev => {
+        if (frisch && Math.abs(ev.clientX - x0) < 4) {      // wer mit der Maus selbst etwas markiert hat, behält es
+          feld.setSelectionRange(0, 0);                      // erst aufheben: Chromium hält eine gemerkte Markierung sonst für noch gültig
+          feld.select();
+        }
+        frisch = false;
+      });
       feld.addEventListener("keydown", ev => { if (ev.key === "Enter") { ev.preventDefault(); ausFeld(); } });
+      if (r.vergleich && DESIGN === "3") for (let n = 1; n < VERGLEICH[r.id].length; n++) {      // Grenzen der Bereiche, bleiben stehen
+        const s = document.createElement("span");
+        s.style.left = bandVon(r, n).toFixed(2) + "%";
+        $("rband-" + r.id).appendChild(s);
+      }
     }
+  }
+  // Band der Vergleiche: Lage der Bereiche in %. Es gibt nur eine Marke, sie gleitet zum aktiven Bereich (Stil in schlank.css);
+  // der Name darunter wechselt sofort. Bei C_T = 0 ist der Bereich schmaler als ein Bildpunkt, dort hält min-width sie sichtbar.
+  const bandVon = (r, n) => lage(r, Math.max(VERGLEICH[r.id][n][0], r.min), r.max);
+  const bandBis = (r, n) => (n + 1 < VERGLEICH[r.id].length ? lage(r, VERGLEICH[r.id][n + 1][0], r.max) : 100);
+  function bandZeigen(r, nr, titel) {
+    const von = bandVon(r, nr), bis = bandBis(r, nr), mitte = (von + bis) / 2, marke = $("rband-" + r.id).firstChild, name = $("rbl-" + r.id).firstChild;
+    marke.style.left = von.toFixed(2) + "%"; marke.style.width = (bis - von).toFixed(2) + "%";
+    name.textContent = titel;
+    name.className = mitte < 22 ? "links" : (mitte > 78 ? "rechts" : "");
+    name.style.left = (mitte < 22 ? von : mitte > 78 ? bis : mitte).toFixed(2) + "%";
   }
   function reglerAnzeigen() {
     for (const r of REGLER) {
       const ein = $("rr-" + r.id), max = obergrenze(r), v = S.e[r.id], vg = vergleich(r, v);
-      if (r.log) ein.value = zuLog(r, v); else { ein.max = max; ein.value = v; }
-      ein.setAttribute("aria-valuetext", zahl(v, r.stellen) + " " + r.einheit + (vg ? ", " + vg : ""));
+      if (!r.log) { ein.max = max; ein.value = v; }
+      else if (runde(r, ausLog(r, Number(ein.value))) !== v) ein.value = zuLog(r, v);      // sonst stehen lassen: Ein Schritt der Pfeiltasten ist bei kleinem kA feiner als vier Stellen
+      ein.setAttribute("aria-valuetext", feldText(r, v) + " " + r.einheit + (vg ? ", " + vg : ""));
       if (r.vergleich) {
         const nr = bereichNr(r, v), titel = vg.replace(/^≈ /, "");
         if (DESIGN === "1") $("rv-" + r.id).textContent = vg;
@@ -132,28 +195,13 @@
           $("rbz-" + r.id).textContent = spanne(r, nr);
           $("rbx-" + r.id).textContent = T(VERGLEICH[r.id][nr][1] + "_text");
         }
-        if (DESIGN === "3") {
-          const band = $("rband-" + r.id), b = VERGLEICH[r.id];
-          band.textContent = "";
-          b.forEach(([g], i) => {
-            const von = Math.max(g, r.min), bis = i + 1 < b.length ? b[i + 1][0] : r.max;
-            if (bis <= von) return;
-            const s = document.createElement("span");
-            s.className = i === nr ? "an" : "";
-            s.style.left = lage(r, von, r.max).toFixed(2) + "%";
-            s.style.width = (lage(r, bis, r.max) - lage(r, von, r.max)).toFixed(2) + "%";
-            band.appendChild(s);
-          });
-          const bis = nr + 1 < b.length ? b[nr + 1][0] : r.max, mitte = (lage(r, Math.max(b[nr][0], r.min), r.max) + lage(r, bis, r.max)) / 2;
-          const t = $("rbl-" + r.id), sp = document.createElement("span");
-          sp.textContent = titel;
-          sp.style.left = (mitte < 22 ? Math.max(0, lage(r, Math.max(b[nr][0], r.min), r.max)) : mitte > 78 ? lage(r, bis, r.max) : mitte).toFixed(2) + "%";
-          sp.className = mitte < 22 ? "links" : (mitte > 78 ? "rechts" : "");
-          t.textContent = ""; t.appendChild(sp);
-        }
+        if (DESIGN === "3") bandZeigen(r, nr, titel);
       }
       const feld = $("rf-" + r.id);
-      if (document.activeElement !== feld || feld.getAttribute("aria-invalid") !== "true") feld.value = zahl(v, r.stellen);
+      if (document.activeElement !== feld || feld.getAttribute("aria-invalid") !== "true") {
+        feld.value = feldText(r, v);
+        feld.removeAttribute("aria-invalid"); $("rm-" + r.id).textContent = "";
+      }
       let marken = r.marken.filter(m => m <= max);
       const mitGrenze = r.id === "tZ" || r.id === "QW";
       if (mitGrenze && max - marken[marken.length - 1] > (max - r.min) * 0.12) marken.push(max);
@@ -162,12 +210,12 @@
       sk.textContent = "";
       if (max > r.min) for (const m of marken) {
         const sp = document.createElement("span");
-        sp.textContent = zahl(m, r.id === "kA" ? (m < 0.1 ? 2 : (m < 1 ? 1 : 0)) : (r.id === "QW" && m % 1 ? 1 : 0));
+        sp.textContent = zahl(m, r.id === "kA" ? (m < 0.1 ? 2 : (m < 1 ? 1 : 0)) : (mitGrenze && m % 1 ? 1 : 0));
         sp.style.left = (r.log ? zuLog(r, m) / 10 : 100 * (m - r.min) / (max - r.min)).toFixed(2) + "%";
         sk.appendChild(sp);
       }
-      $("rminus-" + r.id).disabled = v <= r.min;
-      $("rplus-" + r.id).disabled = v >= max;
+      $("rminus-" + r.id).setAttribute("aria-disabled", v <= r.min);      // nicht disabled, sonst geht der Fokus am Anschlag verloren
+      $("rplus-" + r.id).setAttribute("aria-disabled", v >= max);
     }
   }
 
@@ -185,8 +233,11 @@
     svg.textContent = "";
     const fs = W >= 600 ? 13 : 12, dick = W >= 600 ? 3 : 2.5;
     const xmax = Math.max(60, Math.ceil(tE / 10) * 10);
-    const ymax = Math.max(90, Math.ceil((Math.max(e.thK0, m.th10, m.th2Z) + 3) / 10) * 10);
-    const ymin = Math.min(10, Math.floor((e.thU - 5) / 10) * 10);
+    // Grenzen aus allen Werten, die gezeichnet werden (Befund A-01). Die Kurven nähern sich ihrem Ziel ohne Umkehr,
+    // Extremwerte liegen also an den Enden der Stücke: Start, Zugabe, t.
+    const werte = [e.thK0, m.th10, m.th1(tE), m.th2K, m.th2Z, m.th2(tE)];
+    const ymax = Math.max(90, Math.ceil((Math.max(...werte) + 3) / 10) * 10);
+    const ymin = Math.min(10, Math.floor((e.thU - 5) / 10) * 10, Math.floor((Math.min(...werte) - 2) / 10) * 10);
     const Lr = 46, R = 24, Tr = 12, B = 38, P = 12;
     const X = t => Lr + P + (W - Lr - P - R) * t / xmax, Y = v => Tr + (H - Tr - B) * (ymax - v) / (ymax - ymin);
     const fein = xmax <= 90 ? 5 : 10, grob = xmax <= 90 ? 10 : 30;
@@ -200,7 +251,6 @@
     const ym = (Y(ymin) + Y(ymax)) / 2;
     svg.appendChild(el("text", { x: 12, y: ym, "text-anchor": "middle", "font-size": fs, class: "beschr", transform: "rotate(-90 12 " + ym + ")" }, T("dia_temp")));
     svg.appendChild(el("line", { x1: Lr, x2: X(xmax), y1: Y(e.thU), y2: Y(e.thU), class: "raum" }));
-    svg.appendChild(el("text", { x: X(xmax) - 2, y: Y(e.thU) - 6, "text-anchor": "end", "font-size": fs, class: "leise-text" }, F("dia_raum", { th: zahl(e.thU, 1) })));
     // Kurven (beide durchgezogen, Tasse 1 hellbraun, Tasse 2 dunkelbraun): Tasse 1 bis t; Tasse 2 als schwarzer Kaffee bis zur Zugabe, danach mit Milch bis t
     const linie = (f, von, bis) => { const p = []; for (let i = 0; i <= 160; i++) { const t = von + (bis - von) * i / 160; p.push(X(t).toFixed(1) + "," + Y(f(t)).toFixed(1)); } return p.join(" "); };
     svg.appendChild(el("polyline", { points: linie(m.th1, 0, tE), class: "kurve k1", "stroke-width": dick }));
@@ -214,40 +264,83 @@
     for (const a of abf) if (a.ok) svg.appendChild(el("line", { x1: a.x, x2: a.x, y1: a.y1, y2: a.y2 - a.r * a.sp, class: "abfall " + a.k, "stroke-width": dick }));
     svg.appendChild(el("circle", { cx: X(tE), cy: Y(m.th1(tE)), r: 4.5, class: "ende k1" }));
     svg.appendChild(el("circle", { cx: X(tE), cy: Y(m.th2(tE)), r: 4.5, class: "ende k2" }));
+    // Beschriftung: Jeder Text hat einen gewohnten Platz. Liegt dort eine Kurve, ein Sprung oder ein anderer Text, bekommt er den
+    // nächsten freien Platz an seiner Kurve. punkte: alles Gezeichnete, belegt: schon gesetzte Texte.
+    const punkte = [], belegt = [];
+    const merke = (f, von, bis) => { const n = Math.ceil((X(bis) - X(von)) / 4) + 1; for (let i = 0; i <= n; i++) { const t = von + (bis - von) * i / n; punkte.push([X(t), Y(f(t))]); } };
+    merke(m.th1, 0, tE); merke(m.thK, 0, e.tZ); if (tE > e.tZ) merke(m.th2, e.tZ, tE);
+    for (const a of abf) if (a.ok) for (let y = Math.min(a.y1, a.y2); y <= Math.max(a.y1, a.y2); y += 4) punkte.push([a.x, y]);
+    for (const f of [m.th1, m.th2]) for (const [dx, dy] of [[-5, 0], [5, 0], [0, -5], [0, 5]]) punkte.push([X(tE) + dx, Y(f(tE)) + dy]);
+    const stoert = (x, y, w) => {
+      const o = y - fs * 0.85, u = y + fs * 0.3;
+      let n = x < Lr + 2 || x + w > W - 4 || o < 0 || u > Y(ymin) - 2 ? 1000 : 0;
+      for (const [a, b] of punkte) if (a > x - 3 && a < x + w + 3 && b > o - 2 && b < u + 2) n++;
+      for (const k of belegt) if (k.x < x + w + 5 && k.x + k.w > x - 5 && k.o < u + 1 && k.u > o - 1) n += k.x < x + w && k.x + k.w > x && k.o < u && k.u > o ? 100 : 3;      // übereinander oder nur sehr nah
+      return n;
+    };
+    const setzeText = (txt, klasse, plaetze) => {      // plaetze(Breite) liefert Orte [x links, y Grundlinie], der gewohnte zuerst
+      const n = svg.appendChild(el("text", { x: 0, y: 0, "font-size": fs, class: klasse }, txt)), w = n.getComputedTextLength();
+      let best = null;
+      for (const [x, y] of plaetze(w)) {
+        const s = stoert(x, y, w), weit = best ? Math.abs(x - best.x0) + 2 * Math.abs(y - best.y0) : 0;
+        if (!best) best = { s: s, x: x, y: y, weit: Infinity, x0: x, y0: y };
+        else if (s < best.s || (s === best.s && weit < best.weit)) { best.s = s; best.x = x; best.y = y; best.weit = weit; }
+        if (best.weit === Infinity && !best.s) break;      // gewohnter Platz ist frei
+      }
+      n.setAttribute("x", best.x.toFixed(1)); n.setAttribute("y", best.y.toFixed(1));
+      belegt.push({ x: best.x, w: w, o: best.y - fs * 0.85, u: best.y + fs * 0.3 });
+      return n;
+    };
     for (const a of abf) {
       if (!a.ok) continue;
       const ecken = [[a.x - a.sp * 0.7, a.y2 - a.r * a.sp], [a.x + a.sp * 0.7, a.y2 - a.r * a.sp], [a.x, a.y2]];
       svg.appendChild(el("polygon", { points: ecken.map(q => q[0].toFixed(1) + "," + q[1].toFixed(1)).join(" "), class: "pfeil " + a.k }));
-      if (a.r * (a.y2 - a.y1) > 2.2 * fs) {
-        const yt = a.t === 0 || a.r < 0 ? (a.y1 + a.y2) / 2 + fs * 0.35 : a.y1 + fs * 1.1;
-        imBild(svg.appendChild(el("text", { x: a.x + 8, y: yt, "font-size": fs, class: "kbeschr " + a.k + "-text" }, T("dia_milch"))), Lr + 2, W - 4);
-      }
+      if (a.r * (a.y2 - a.y1) > 2.2 * fs) setzeText(T("dia_milch"), "kbeschr " + a.k + "-text", w => {
+        const x = Math.min(a.x + 8, W - 4 - w), orte = [[x, a.t === 0 || a.r < 0 ? (a.y1 + a.y2) / 2 + fs * 0.35 : a.y1 + fs * 1.1]];
+        for (const q of [0.2, 0.35, 0.5, 0.65, 0.8, 0.95]) for (const l of a.t > 0 ? [x, a.x - 8 - w] : [x]) orte.push([l, a.y1 + (a.y2 - a.y1) * q + fs * 0.35]);
+        return orte;
+      });
     }
+    setzeText(F("dia_raum", { th: zahl(e.thU, 1) }), "leise-text", w => [[X(xmax) - 2 - w, Y(e.thU) - 6], [X(xmax) - 2 - w, Y(e.thU) + fs + 3], [Lr + 6, Y(e.thU) - 6], [Lr + 6, Y(e.thU) + fs + 3]]);
     // Direktbeschriftung wie Hauptseite: Tasse 2 im ersten, Tasse 1 im zweiten Zeitfenster vor der Zugabe
     const tZs = e.tZ * 60, k1 = s => m.th1(s / 60), k2 = s => m.thK(s / 60);
     const abstand = s => Math.abs(k1(s) - k2(s));
     const Xinv = x => (x - Lr - P) / (W - Lr - P - R) * xmax * 60;
     const beste = (von, bis) => { let tb = tZs * von, ab = -1; for (let i = 0; i <= 24; i++) { const s = tZs * (von + (bis - von) * i / 24); if (abstand(s) > ab) { ab = abstand(s); tb = s; } } return tb; };
-    for (const [n, von, bis] of [[2, 0.08, 0.45], [1, 0.5, 0.92]]) {
-      const k = n === 1 ? k1 : k2, anders = n === 1 ? k2 : k1;
-      const txt = n === 1 ? T("dia_t1") : F("dia_t2", { t: e.tZ }), w = txt.length * fs * 0.56;
-      const s = beste(von, bis), oben = k(s) >= anders(s);
-      let x, y;
-      if (oben) { x = Math.max(Lr + 4, Math.min(X(s / 60), W - R - w, n === 1 ? X(e.tZ) - 8 - w : W)); y = Y(k(Math.max(0, Xinv(x)))) - 10; }
-      else { x = Math.min(W - R, n === 1 ? X(e.tZ) - 12 : W, Math.max(X(s / 60), Lr + w + 4)); y = Y(k(Math.min(tZs, Xinv(x)))) + 22; }
-      imBild(svg.appendChild(el("text", { x: x, y: y, "text-anchor": oben ? "start" : "end", "font-size": fs, class: "kbeschr " + (n === 1 ? "k1-text" : "k2-text") }, txt)), Lr + 2, W - 4);
-    }
-    // angezeigter Zeitpunkt beim Abspielen: Teil danach verdeckt, Linie und Punkte bei tJetzt
-    if (tJetzt < tE - 1e-9) {
-      const x = X(tJetzt);
-      svg.appendChild(el("rect", { x: x + 1, y: Y(ymax) - 2, width: Math.max(0, X(xmax) + R - x - 1), height: Y(ymin) - Y(ymax) + 2, class: "zukunft" }));
-      svg.appendChild(el("line", { x1: x, x2: x, y1: Y(ymin), y2: Y(ymax), class: "jetzt" }));
-      svg.appendChild(el("circle", { cx: x, cy: Y(m.th1(tJetzt)), r: 5, class: "punkt k1" }));
-      svg.appendChild(el("circle", { cx: x, cy: Y(m.th2(tJetzt)), r: 5, class: "punkt k2" }));
-    }
-    $("dia-beschreibung").textContent = F("schlank_dia_beschreibung", { a: zahl(e.thK0, 1), a1: zahl(m.th10, 1), tz: e.tZ, b2: zahl(m.th2K, 1), m2: zahl(m.th2Z, 1),
-      t: tE, e1: zahl(m.th1(tE), 1), e2: zahl(m.th2(tE), 1), u: zahl(e.thU, 1),
+    const namen = [[2, 0.08, 0.45], [1, 0.5, 0.92]].map(([n, von, bis]) => {
+      const k = n === 1 ? k1 : k2, anders = n === 1 ? k2 : k1, f = n === 1 ? m.th1 : m.th2;
+      return setzeText(n === 1 ? T("dia_t1") : F("dia_t2", { t: zeitText(e.tZ) }), n === 1 ? "kbeschr k1-text" : "kbeschr k2-text", w => {
+        const s = beste(von, bis), oben = k(s) >= anders(s), orte = [];
+        if (oben) { const x = Math.max(Lr + 4, Math.min(X(s / 60), W - R - w, n === 1 ? X(e.tZ) - 8 - w : W)); orte.push([x, Y(k(Math.max(0, Xinv(x)))) - 10]); }
+        else { const x = Math.min(W - R, n === 1 ? X(e.tZ) - 12 : W, Math.max(X(s / 60), Lr + w + 4)); orte.push([x - w, Y(k(Math.min(tZs, Math.max(0, Xinv(x))))) + 22]); }
+        // weitere Plätze über und unter der ganzen Kurve, der Text liegt frei über oder unter ihrem höchsten oder tiefsten Punkt auf seiner Breite
+        const links = Lr + 4, rechts = Math.min(W - R - w, X(tE) - w * 0.5);
+        for (const auf of [true, false]) for (let i = 0; i <= 28; i++) {
+          const x = links + (rechts - links) * i / 28, ys = [];
+          for (let j = 0; j <= 8; j++) ys.push(Y(f(Math.min(tE, Math.max(0, Xinv(x + w * j / 8) / 60)))));
+          orte.push([x, auf ? Math.min(...ys) - 8 : Math.max(...ys) + fs + 5]);
+        }
+        return orte;
+      });
+    });
+    D = { X: X, Y: Y, oben: Y(ymax), unten: Y(ymin), rand: X(xmax) + R, namen: namen[0], teile: null };
+    $("dia-beschreibung").textContent = F("schlank_dia_beschreibung", { a: zahl(e.thK0, 1), a1: zahl(m.th10, 1), tz: zeitText(e.tZ), b2: zahl(m.th2K, 1), m2: zahl(m.th2Z, 1),
+      t: zeitText(tE), e1: zahl(m.th1(tE), 1), e2: zahl(m.th2(tE), 1), u: zahl(e.thU, 1),
       v1: T(m.th10 > e.thK0 ? "dia_hoch" : "dia_runter"), v2: T(m.th2Z > m.th2K ? "dia_hoch" : "dia_runter") });
+  }
+  // angezeigter Zeitpunkt beim Abspielen: Teil danach verdeckt, Linie und Punkte bei tJetzt. Je Bild ändern sich nur diese
+  // vier Teile, das Diagramm selbst bleibt stehen (flüssig auch auf schwachen Handys).
+  function jetztZeichnen(m) {
+    if (tJetzt >= S.e.t - 1e-9) { if (D.teile) D.teile.forEach(x => x.remove()); D.teile = null; return; }
+    if (!D.teile) {
+      const h = { y1: D.unten, y2: D.oben };
+      D.teile = [el("rect", { y: D.oben - 2, height: D.unten - D.oben + 2, class: "zukunft" }), el("line", { y1: h.y1, y2: h.y2, class: "jetzt" }),
+                 el("circle", { r: 5, class: "punkt k1" }), el("circle", { r: 5, class: "punkt k2" })];
+      D.teile.forEach(x => $("dia").insertBefore(x, D.namen));        // unter den Namen der Kurven, die bleiben lesbar
+    }
+    const x = D.X(tJetzt).toFixed(2), [r, l, p1, p2] = D.teile, setz = (n, a) => { for (const k in a) n.setAttribute(k, a[k]); };
+    setz(r, { x: Number(x) + 1, width: Math.max(0, D.rand - x - 1) }); setz(l, { x1: x, x2: x });
+    setz(p1, { cx: x, cy: D.Y(m.th1(tJetzt)) }); setz(p2, { cx: x, cy: D.Y(m.th2(tJetzt)) });
   }
 
   // ------------------------------------------------------------ Kasten, Säulen, Ansage
@@ -260,40 +353,83 @@
     $("wd").textContent = zahl(d1 - d2, 2) + " K";
   }
   function saeulenZeigen(m) {
-    saeulen({ Q1: m.Q1(tJetzt), Q2: m.Q2(tJetzt), Q1max: m.Q1(S.e.t), Q2max: m.Q2(S.e.t) });
-    $("saeulen-titel").innerHTML = F("schlank_saeulen_t", { t: zeitText(tJetzt) });
+    // Maßstab aus dem ganzen Bereich 0 bis t, damit die Säulen beim Abspielen nicht aus dem Bild wachsen
+    if (m.hoch === undefined) {
+      const zeiten = [S.e.tZ];
+      for (let i = 0; i <= 60; i++) zeiten.push(S.e.t * i / 60);
+      const q = zeiten.flatMap(t => [m.Q1(t), m.Q2(t)]);
+      m.hoch = Math.max(0, ...q); m.tief = Math.min(0, ...q);
+    }
+    saeulen({ Q1: m.Q1(tJetzt), Q2: m.Q2(tJetzt), hoch: m.hoch, tief: m.tief }, zeitText(tJetzt));
+    $("saeulen-zeit").textContent = zeitText(tJetzt);
+    $("saeulen-hinweis").hidden = !(m.tief < -1e-9);      // nach dem ganzen Zeitraum 0 bis t, damit beim Abspielen nichts springt
+  }
+  // Säulen der an den Raum abgegebenen Wärme. Aufbau wie saeulen() der Hauptseite (oberflaeche.js), dazu eine Nulllinie:
+  // Ist die Mischung kälter als der Raum, nimmt die Tasse Wärme auf, die Säule zeigt dann nach unten (Befund A-02).
+  function saeulen(erg, t) {
+    const s = $("saeulen");
+    s.textContent = "";
+    const oben = 26, unten = 146, spanne = Math.max(erg.hoch - erg.tief, 1e-9);
+    const Y = q => oben + (unten - oben) * (erg.hoch - q) / spanne;
+    const b = Y(0), y1 = Y(erg.Q1), y2 = Y(erg.Q2);
+    s.appendChild(el("rect", { x: 20, y: Math.min(b, y1), width: 56, height: Math.abs(y1 - b), class: "saeule1" }));
+    s.appendChild(el("rect", { x: 100, y: Math.min(b, y2), width: 56, height: Math.abs(y2 - b), class: "saeule2" }));
+    s.appendChild(el("line", { x1: 10, x2: 170, y1: b, y2: b, class: "achse" }));
+    const o = Math.min(y1, y2), u = Math.max(y1, y2), ymid = (o + u) / 2;
+    s.appendChild(el("line", { x1: 78, x2: 168, y1: y1, y2: y1, class: "bezug" }));
+    s.appendChild(el("path", { d: "M162 " + o + " h8 V" + u + " h-8", class: "klammer" }));
+    s.appendChild(el("text", { x: 176, y: ymid - 2, "font-size": 13, class: "diff-text" }, T("saeule_diff")));
+    s.appendChild(el("text", { x: 48, y: unten + 18, "text-anchor": "middle", "font-size": 13, class: "kbeschr k1-text" }, T("saeule_t1")));
+    s.appendChild(el("text", { x: 128, y: unten + 18, "text-anchor": "middle", "font-size": 13, class: "kbeschr k2-text" }, T("saeule_t2")));
+    const q1 = zahl(erg.Q1 / 1000, 2), q2 = zahl(erg.Q2 / 1000, 2), dq = zahl((erg.Q2 - erg.Q1) / 1000, 2);
+    s.appendChild(el("text", { x: 176, y: ymid + 14, "font-size": 13, class: "diff-text zahl" }, dq + " kJ"));
+    // Zahl über der Säule; bei negativer Wärme über der Nulllinie
+    s.appendChild(el("text", { x: 48, y: Math.min(b, y1) - 6, "text-anchor": "middle", "font-size": 12, class: "zahl" }, q1 + " kJ"));
+    s.appendChild(el("text", { x: 128, y: Math.min(b, y2) - 6, "text-anchor": "middle", "font-size": 12, class: "zahl" }, q2 + " kJ"));
+    s.setAttribute("aria-label", F("schlank_saeulen_aria", { t: t, q1: q1, q2: q2, dq: dq }));
   }
   let ansageTimer = 0;
   function ansage(text) {
     window.clearTimeout(ansageTimer);
     $("ansage").textContent = "";
-    const m = modell(S.e), t = S.e.t;
-    const s = text || F("schlank_status", { t: t, th1: zahl(m.th1(t), 2), th2: zahl(m.th2(t), 2), dT: zahl(m.th1(t) - m.th2(t), 2) });
+    const m = modell(S.e), t = tJetzt;
+    const s = text || F("schlank_status", { t: zeitText(t), th1: zahl(m.th1(t), 2), th2: zahl(m.th2(t), 2), dT: zahl(m.th1(t) - m.th2(t), 2) });
     ansageTimer = window.setTimeout(() => { $("ansage").textContent = s; }, 60);
   }
 
   // ------------------------------------------------------------ Abspielen
-  function abspielenBauen() {
-    $("abspielen").addEventListener("click", () => {
-      if (lauf) { anhalten(); return; }
-      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { tJetzt = S.e.t; zeigen(); return; }
-      const tE = S.e.t, t0 = tJetzt >= tE - 1e-9 ? 0 : tJetzt, dauer = (4000 + 50 * tE) * (tE - t0) / tE, start = performance.now();
-      tJetzt = t0;
-      lauf = 1;
-      $("abspielen").textContent = T("schlank_anhalten");
-      const schritt = jetzt => {
-        if (!lauf) return;
-        tJetzt = t0 + (tE - t0) * Math.min(1, (jetzt - start) / Math.max(dauer, 1));
-        zeigen();
-        if (tJetzt < tE) lauf = requestAnimationFrame(schritt); else anhalten();
-      };
+  // Der Knopf ist zugleich die Fortschrittsanzeige: Beim Start läuft die Füllung in RUECKLAUF ms zurück, dann wächst sie mit
+  // der Zeit von 0 bis t. Angehalten bleibt sie stehen. Am Ende ist der Knopf voll, also wieder im Ruhezustand.
+  // Bei „Bewegung reduzieren“ läuft die Zeit in zehn Stufen statt fließend.
+  const RUECKLAUF = 120, STUFEN = 10;
+  function abspielen() {
+    const e = S.e, m = modell(e), von = tJetzt >= e.t - 1e-9 ? 0 : tJetzt, ganz = von === 0, stufen = ruhig(), tempo = e.t / (4000 + 50 * e.t);   // min je ms
+    let vor = 0, seit = 0, t = von;
+    const schritt = jetzt => {
+      if (!lauf) return;
+      const dt = vor ? Math.min(jetzt - vor, 100) : 0;        // nach einer Pause des Browsers (anderer Tab) geht es dort weiter
+      vor = jetzt; seit += dt; t = Math.min(e.t, t + tempo * dt);
+      tJetzt = stufen && t < e.t ? e.t * Math.floor(STUFEN * t / e.t + 1e-9) / STUFEN : t;
+      bewegtes(m);
+      if (tJetzt >= e.t) { anhalten(); ansage(); return; }
+      knopfZeigen(ganz && seit < RUECKLAUF && !stufen ? Math.pow(1 - seit / RUECKLAUF, 3) : 0);
       lauf = requestAnimationFrame(schritt);
-    });
+    };
+    lauf = requestAnimationFrame(schritt);
+    tJetzt = von;
+    bewegtes(m);                                              // gleich zeichnen, dann passen Knopf und Bild auch bei zwei sehr schnellen Klicks zusammen
+    knopfZeigen(ganz && !stufen ? 1 : 0);
   }
   function anhalten() {
     if (lauf) cancelAnimationFrame(lauf);
     lauf = 0;
-    $("abspielen").textContent = T("schlank_abspielen");
+    knopfZeigen();
+  }
+  function knopfZeigen(mindestens) {
+    const k = $("abspielen"), p = tJetzt / S.e.t;
+    beschrifte(k, T(lauf ? "schlank_anhalten" : "schlank_abspielen"));
+    k.classList.toggle("fortschritt", lauf > 0 || p < 1 - 1e-9);
+    k.style.setProperty("--p", (100 * Math.max(p, mindestens || 0)).toFixed(1) + "%");
   }
 
   // ------------------------------------------------------------ Ablauf
@@ -303,31 +439,51 @@
     document.querySelectorAll("[data-t]").forEach(x => { x.innerHTML = T(x.dataset.t); });
     $("sprache").setAttribute("aria-label", T("sprache_knopf_aria"));
     for (const r of REGLER) reglerTexte(r);
-    $("abspielen").textContent = T(lauf ? "schlank_anhalten" : "schlank_abspielen");
+    $("saeulen-titel").innerHTML = F("schlank_saeulen_t", { t: '<span id="saeulen-zeit"></span>' });
+    knopfZeigen();
     $("fuss-text").textContent = F("fuss", { stand: BAU.stand, version: BAU.version });
   }
   function zeigen() {
     const m = modell(S.e);
     zeichne(m);
-    kasten(m);
-    saeulenZeigen(m);
+    bewegtes(m);
   }
+  function bewegtes(m) { jetztZeichnen(m); kasten(m); saeulenZeigen(m); }      // Teile, die sich beim Abspielen je Bild ändern
   function aktualisiere() {                // nach jeder Änderung eines Reglers (von setze aufgerufen)
     anhalten();
-    if (S.e.tZ > S.e.t) S.e.tZ = S.e.t;    // Zugabe höchstens bis zur Zeit t
-    S.e.QW = Math.min(S.e.QW, obergrenze(REGLER.find(r => r.id === "QW")));
+    // Zugabe höchstens bis zur Zeit t, Tassenwärmer höchstens bis 95 °C; steigt die Grenze wieder, kehrt der selbst gewählte Wert zurück
+    for (const id of ["tZ", "QW"]) {
+      if (S.e[id] !== gezeigt[id]) wunsch[id] = S.e[id];
+      S.e[id] = gezeigt[id] = Math.min(wunsch[id], obergrenze(REGLER.find(r => r.id === id)));
+    }
     tJetzt = S.e.t;
+    knopfZeigen();
     reglerAnzeigen();
     zeigen();
   }
-  function alles() { texteSetzen(); aktualisiere(); }
 
   reglerBauen();
-  abspielenBauen();
-  $("sprache").addEventListener("click", () => { L = L === "de" ? "en" : "de"; alles(); });
-  $("knopf-blatt").addEventListener("click", () => { S.e = blatt(); aktualisiere(); ansage(T("schlank_status_standard")); });
+  $("abspielen").addEventListener("click", () => { if (lauf) { anhalten(); ansage(); } else abspielen(); });
+  // gehaltene Eingabetaste löst Umschalter nur einmal aus (sonst rund 30-mal je Sekunde); bei − und + ist das Wiederholen gewollt
+  document.addEventListener("keydown", ev => { if (ev.repeat && ev.key === "Enter" && ev.target.closest && ev.target.closest("#abspielen, #sprache")) ev.preventDefault(); });
+  $("sprache").addEventListener("click", () => {      // nur die Texte wechseln, Werte und angezeigte Zeit bleiben
+    L = L === "de" ? "en" : "de";
+    window.clearTimeout(ansageTimer); $("ansage").textContent = "";
+    texteSetzen(); reglerAnzeigen(); zeigen();
+  });
+  // Druckzustand über Zeigerereignisse, weil :active bei Berührung ausbleibt
+  for (const [n, an] of [["pointerdown", true], ["pointerup", false], ["pointercancel", false], ["pointerleave", false]]) $("sprache").addEventListener(n, () => $("sprache").classList.toggle("drueckt", an));
+  function standardwerte() { S.e = blatt(); wunsch = { tZ: S.e.tZ, QW: S.e.QW }; gezeigt = Object.assign({}, wunsch); aktualisiere(); ansage(T("schlank_status_standard")); }
+  $("knopf-blatt").addEventListener("click", standardwerte);
+  // Handy: Der Kasten steht oben fest. Beim Springen mit der Tastatur bleibt so viel Rand, wie er wirklich hoch ist (Sprache, Breite, Schriftgröße)
+  function kastenRand() {
+    const k = $("kern");
+    document.documentElement.style.scrollPaddingTop = getComputedStyle(k).position === "sticky" ? k.offsetHeight + 12 + "px" : "";
+  }
+  if (window.ResizeObserver) new ResizeObserver(kastenRand).observe($("kern"));
   let warten = 0;
-  window.addEventListener("resize", () => { cancelAnimationFrame(warten); warten = requestAnimationFrame(zeigen); });
-  alles();
+  window.addEventListener("resize", () => { cancelAnimationFrame(warten); warten = requestAnimationFrame(() => { kastenRand(); zeigen(); }); });
+  //@@PROBE@@
+  texteSetzen(); aktualisiere();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(zeigen);
 })();

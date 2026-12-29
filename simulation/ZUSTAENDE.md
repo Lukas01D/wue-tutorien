@@ -1,5 +1,7 @@
 # Ablauf und Zustände der Kaffee-Simulation (Fassung 3)
 
+> Vermerk vom 28.12.2026 (Claude): **historisch.** Gilt nur für die frühere Seite mit Fragen (`simulation/site/`), online bis 11.11.2026. Die heutige schlanke Seite hat keine Zustände. Heute gilt die schlanke Seite in `simulation/minimal/`, Einstieg `simulation/LIESMICH.md`.
+
 > Stand 08.11.2026, nach `simulation/KONZEPT_F3.md`, Abschnitt 2, mit den Entscheidungen der TL (D1 bis D10, T1 bis T3). Umgesetzt in `simulation/site/src/oberflaeche.js`, geprüft in `simulation/tests/browsertest.js`. Die Zustände der Fassung 2 stehen in der Git-Geschichte dieser Datei (bis Commit 7b235ca).
 
 | Zustand | Auslöser | sichtbar | nicht im DOM oder gesperrt |

@@ -85,7 +85,7 @@ Startsatz: „Prüfe das Konzept der Simulation nach AGENTS.md (Rolle X4).“ Pr
 
 ## Rolle S-Bau: Programmierung
 
-Startsatz: „Baue die Simulation nach AGENTS.md (Rolle S-Bau).“ Baue genau das entschiedene Konzept in `simulation/site/` (offline lauffähig, keine fremden Server, Deutsch, Indizes nach Ä24), mit Tests in `simulation/tests/`: Zahlen gegen `kaffee_modell.py` und gegen eine eigene Rechnung, Bedienung im Browser bei 390 und 1366 px ohne waagerechtes Scrollen, Tastatur und Kontrast. Seiten als Bildschirmfotos ansehen. Bericht nach `simulation/BAU_BERICHT.md` (was gebaut, Abweichungen vom Konzept mit Grund, Testergebnisse, offene Punkte). Danach prüft Claude ab; Befunde arbeitest du im nächsten Lauf ab. Veröffentlicht wird erst nach Freigabe der Tutoriumsleitung (Sites, eigene Adresse, Baunachweis wie beim Lernzentrum).
+Startsatz: „Baue die Simulation nach AGENTS.md (Rolle S-Bau).“ Baue genau das entschiedene Konzept in `simulation/site/` (offline lauffähig, keine fremden Server, Deutsch, Indizes nach Ä24), mit Tests in `simulation/tests/`: Zahlen gegen `kaffee_modell.py` und gegen eine eigene Rechnung, Bedienung im Browser bei 390 und 1366 px ohne waagerechtes Scrollen, Tastatur und Kontrast. Seiten als Bildschirmfotos ansehen. Bericht nach `simulation/BAU_BERICHT.md` (was gebaut, Abweichungen vom Konzept mit Grund, Testergebnisse, offene Punkte). Danach prüft Claude ab; Befunde arbeitest du im nächsten Lauf ab. Veröffentlicht wird erst nach Freigabe der Tutoriumsleitung (Sites, eigene Adresse, Baunachweis wie beim Lernzentrum). **Vermerk von Claude, 28.12.2026: Erledigt. Codex veröffentlicht die Seite nicht mehr; sie läuft seitdem über GitHub Pages (`simulation/VEROEFFENTLICHUNG.md`, Entscheidung V4 der Tutoriumsleitung).**
 
 
 # Sechster Auftrag: Abnahme des Baus (Rolle X5)
@@ -97,8 +97,14 @@ Startsatz: „Nimm den Bau der Simulation ab nach simulation/X5_AUFTRAG.md (Roll
 Nachprüfung nach der Korrekturrunde (ergänzt am 06.11.2026): Startsatz „Prüfe die Korrekturrunde nach simulation/X5_AUFTRAG.md, Abschnitt 9 (Nachprüfung X5).“ Nur die betroffenen Punkte; Bericht `simulation/X5_CODEX_NACHPRUEFUNG.md` auf einem eigenen Zweig, kein Pull Request.
 
 
-# Siebter Auftrag: Prüfung der Simulation Fassung 3 (Rolle X6)
+# Siebter Auftrag: Prüfung der Simulation Fassung 3 (Rolle X6) (erledigt am 08.11.2026)
 
 > Ergänzt von Claude am 08.11.2026 nach dem Startprompt Fassung 3 der Tutoriumsleitung (Schritt 4); die Regeln der Abschnitte oben bleiben unverändert.
 
 Startsatz: „Prüfe die Kaffee-Simulation Fassung 3 nach simulation/X6_AUFTRAG.md (Rolle X6).“ Die vollständige Anweisung (geprüfter Stand, Prüfwerte, Entscheidungen der Tutoriumsleitung, Abnahmekriterien, Prüffragen, Bericht `simulation/X6_CODEX_PRUEFUNG.md`) steht in `simulation/X6_AUFTRAG.md`. Eigener Zweig, kein Pull Request.
+
+# Achter Auftrag: Prüfung der schlanken Kaffee-Simulation (Rolle X7)
+
+> Ergänzt am 12.11.2026 nach der Aufarbeitung des Simulationscodes (Befund A-03: die Erweiterungen der schlanken Seite hatten noch keine unabhängige Prüfung).
+
+Startsatz: „Prüfe die schlanke Kaffee-Simulation nach simulation/X7_AUFTRAG.md (Rolle X7).“ Die vollständige Anweisung (geprüfter Stand, Modell, Prüfwerte, Entscheidungen der Tutoriumsleitung, Abnahmekriterien, Prüffragen, Bericht `simulation/X7_CODEX_PRUEFUNG.md`) steht in `simulation/X7_AUFTRAG.md`. Eigener Zweig, Pull Request nur mit Bericht und Skripten.

@@ -1,5 +1,7 @@
 # Entscheidungen zur Kaffee-Simulation, Fassung 3
 
+> Vermerk vom 28.12.2026 (Claude): Die Entscheidungen zu Fassung 3 bleiben als Beleg stehen. Für die heutige schlanke Seite gelten die späteren Entscheidungen in `simulation/AENDERUNG_2026-11-10.md`, `simulation/AENDERUNG_2026-11-11.md` und `simulation/AENDERUNG_2026-12-28.md`; aufgehoben sind dort unter anderem D3 (Sperre über 30 °C), die Fragen und Aufträge und die Werte 30 ml und 60 min. Weiter gültig: G1, R1, L1, Q1.
+
 > Beleg der Lehrplanung: Die KI (Claude) schlägt vor und begründet, die Tutoriumsleitung (TL, Lukas) entscheidet. Angelegt am 08.11.2026 zum Konzeptstopp (`simulation/KONZEPT_F3.md`), wird bis zum Ende der Sitzung nachgeführt. Quellen: L1 = Dossier Tulodziecki, Herzig, Blömeke (2017), L2 = Dossier Tulodziecki, Herzig, Grafe (2019), Kennungen und Seiten wie in den Dossiers (Seiten im Buch vor einem wörtlichen Zitat prüfen); externe Quellen wie in `KONZEPT_F3.md`, Anhang D (alle selbst geöffnet am 08.11.2026). Entscheidung der TL zum Konzept am 08.11.2026 im Chat: „D1 bis D10 wie empfohlen“, dazu die Punkte T1 bis T3 unten.
 
 ## 1 Bereits entschieden (TL)
@@ -128,3 +130,4 @@ Abweichungen vom Konzept beim Bau (08.11.2026), mit Grund; Einzelheiten in `simu
 | F1 | Freigabe von Fassung 3 nach Live-Abnahme (Claude) und Gerätetest am iPhone (TL, bestanden) | `simulation/LIVE_ABNAHME.md`; `simulation/ABNAHME_IPHONE.md` | | freigeben | **freigegeben** | Live-Abnahme bestanden, Gerätetest iPhone bestanden | 08.11.2026, 22:24 |
 | V3 | Zugang der Prüfadresse nach dem Austausch der Hauptadresse | `simulation/LIVE_ABNAHME.md`, Nachtrag | | | wieder öffentlich (Fassung 3), nach der Live-Abnahme der Hauptadresse | | 08.11.2026, 22:34 |
 | R1 | **Regel der TL:** Veröffentlichungen in wue-tutorien sind immer öffentlich, ohne private Zwischenstufe; ersetzt V1 | `simulation/VEROEFFENTLICHUNG.md`, Abschnitt 2 (angepasst) | entfällt: private Prüf-Site | | gilt | | 09.11.2026 |
+| V4 | Veröffentlichung über GitHub Pages (eigenes öffentliches Repository `kaffee-simulation`) statt über ChatGPT Sites; neuer QR-Code in `simulation/qr/` | `simulation/VEROEFFENTLICHUNG.md` | einmalig: Repository anlegen; neuer QR-Code auf dem Blatt | eigenes Repository, weil `wue-tutorien` Lösungen enthält | über GitHub, mit neuem QR-Code; Gestaltung als Arbeitsauftrag an den Chat des Blatts | keine KI-Zugänge nötig, GitHub ist allgemein anerkannt | 28.12.2026 |
