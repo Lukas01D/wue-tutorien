@@ -14,7 +14,7 @@ Die Simulation zieht von ChatGPT Sites auf GitHub um (Entscheidung der TL, 28.12
 
 **Neue Adresse: <https://lukas01d.github.io/kaffee-simulation/>**
 
-**Stand 28.12.2026:** Der QR-Code und die Adresse sind endgültig. Die Seite dort wird gerade eingerichtet; öffnet sie sich noch nicht, bei der TL nachfragen und erst dann drucken.
+**Stand 29.12.2026:** Die Seite ist online und geprüft. QR-Code und Adresse sind endgültig.
 
 Im Paket:
 

@@ -1,8 +1,24 @@
 # Live-Abnahme der Kaffee-Simulation
 
-> **Seit 28.12.2026 (Entscheidung V4 der TL)** wird die Seite über GitHub veröffentlicht: <https://lukas01d.github.io/kaffee-simulation/>. Stand 29.12.2026: Die Datei liegt auf GitHub; die Adresse öffnet sich, sobald das Repository öffentlich und die Seite freigeschaltet ist (`VEROEFFENTLICHUNG.md`, Abschnitt 4). Alles darunter betrifft die früheren Adressen bei ChatGPT Sites.
+> **Seit 28.12.2026 (Entscheidung V4 der TL)** wird die Seite über GitHub veröffentlicht: <https://lukas01d.github.io/kaffee-simulation/>. Online seit 29.12.2026, Abnahme direkt hierunter. Alles darunter betrifft die früheren Adressen bei ChatGPT Sites.
 >
 > **Stand 28.12.2026 (Claude):** Unter der damaligen Hauptadresse <https://waermeuebertragung-kaffee.qarri196.chatgpt.site/> ist die schlanke Seite online, **Sites-Version 5**, Fuß „Stand 2026-11-12 · Version b5d8b9e52e“. HTTP-Abgleich am 28.12.2026 bestanden: 173 943 Bytes, ohne die bekannte Cloudflare-Einfügung (1 114 Bytes, L1) 172 829 Bytes, bytegleich mit `simulation/minimal/Kaffee_Simulation_schlank.html` auf `main` (SHA-256 `5ffb4424…c034`). Der QR-Code führt genau dorthin. Die Prüfadresse `waermeuebertragung-kaffee-pruefung` zeigt noch Fassung 3 vom 08.11. (30 ml Milch, 60 min) und passt nicht mehr zum Blatt. Gerätetest der schlanken Seite (iPhone, Android, Beamer): noch nicht gemeldet. Die Abschnitte unten sind die Abnahmen in der Reihenfolge ihrer Entstehung, nicht der heutige Stand.
+
+## GitHub-Seite, Fassung vom 28.12.2026 (29.12.2026, Claude)
+
+Geprüft am 29.12.2026 gegen 13:15 Uhr (Berlin) unter <https://lukas01d.github.io/kaffee-simulation/> mit curl und Chromium (1366 × 768, 1280 × 720, 390 × 844), nach der Liste in `VEROEFFENTLICHUNG.md`, Abschnitt 5. **Ergebnis: bestanden, 27 von 27 Prüfungen.**
+
+| Prüfpunkt | Ergebnis |
+|:--|:--|
+| Datei | bestanden: HTTP 200, 189091 Bytes, SHA-256 `b83f33370981e028…`, bytegleich mit `simulation/minimal/Kaffee_Simulation_schlank.html`; GitHub fügt nichts ein. Fuß „Version 97dfa904e0“ |
+| Adresse und QR-Code | bestanden: Der QR-Code in `simulation/qr/` ergibt genau diese Adresse; `http://` und die Adresse ohne Schrägstrich leiten richtig weiter |
+| Werte des Blatts | bestanden: 43,01 °C, 36,31 °C, 6,69 K; Säulen 15,50, 23,82 und 8,31 kJ; Milch 63,2 °C 0,00 K, dazu Zugabe 20 min 0,39 K |
+| Bedienung | bestanden: zehn Regler, Standardwerte, Tassenwärmer höchstens 14,5 W, Abspielen und Anhalten, Englisch, nach dem Neuladen Deutsch |
+| Bewegung reduziert | bestanden: Abspielen in Stufen |
+| Platz | bestanden: alles ohne Bildlauf bei 1366 × 768 und 1280 × 720; am Handy kein waagerechtes Scrollen, Kasten bleibt oben |
+| Konsole und Netzwerk | bestanden: keine Meldung, keine Anfragen an fremde Server |
+
+Noch offen: Gerätetest durch die TL (`ABNAHME_IPHONE.md`).
 
 ## Fassung 3 (08.11.2026, Claude)
 

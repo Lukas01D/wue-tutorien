@@ -7,7 +7,7 @@
 | Punkt | Wert |
 |:--|:--|
 | Adresse | **<https://lukas01d.github.io/kaffee-simulation/>** (der QR-Code in `simulation/qr/` enthält genau diese Adresse) |
-| Ablage der Seite | eigenes öffentliches Repository `Lukas01D/kaffee-simulation`, Zweig `main`; darin nur `index.html`, `README.md` und `.nojekyll` |
+| Ablage der Seite | eigenes öffentliches Repository `Lukas01D/kaffee-simulation`, Zweige `main` und `gh-pages` (immer gleicher Stand); darin nur `index.html`, `README.md` und `.nojekyll` |
 | Datei | `simulation/minimal/Kaffee_Simulation_schlank.html` aus diesem Repository, unverändert als `index.html` |
 | Fuß der Seite | „Stand 2026-12-28 · Version 97dfa904e0“ |
 | Größe und SHA-256 | 189091 Bytes, `b83f33370981e028d98330d3f88033e154dbce7c7be47204b3bf546fefa835b1` |
@@ -26,10 +26,10 @@
 Mit Claude Code: „Veröffentliche die Kaffee-Simulation auf GitHub nach simulation/VEROEFFENTLICHUNG.md.“ (Die Sitzung braucht Schreibzugriff auf `Lukas01D/kaffee-simulation`.) Ablauf:
 
 1. `python3 simulation/minimal/bauen_minimal.py --pruefen` gibt „gleich“ aus; Fuß, Größe und SHA-256 stimmen mit Abschnitt 1. Sonst abbrechen und der TL melden.
-2. Datei als `index.html` in das Seiten-Repository kopieren, committen, auf `main` pushen.
+2. Datei als `index.html` in das Seiten-Repository kopieren, Fassung in der README nachziehen, committen, auf beide Zweige pushen: `git push origin main main:gh-pages`. GitHub veröffentlicht aus einem davon.
 3. Bis zu 10 Minuten warten, dann Live-Abnahme (Abschnitt 5).
 
-Ohne KI, im Browser: Repository `kaffee-simulation` auf github.com öffnen, „Add file“, „Upload files“, die neue Datei mit dem Namen `index.html` hineinziehen, „Commit changes“. Nach höchstens 10 Minuten ist sie online.
+Ohne KI, im Browser: Repository `kaffee-simulation` auf github.com öffnen, unter „Settings“, „Pages“ nachsehen, welcher Zweig dort eingestellt ist, diesen links oben unter „Code“ auswählen, dann „Add file“, „Upload files“, die neue Datei mit dem Namen `index.html` hineinziehen, „Commit changes“. Nach höchstens 10 Minuten ist sie online.
 
 ## 4 Einmalige Einrichtung
 
@@ -37,9 +37,9 @@ Ohne KI, im Browser: Repository `kaffee-simulation` auf github.com öffnen, „A
 |:--|:--|:--|
 | Repository `kaffee-simulation` anlegen | TL | erledigt am 29.12.2026, zunächst privat |
 | Seite hochladen, Zweig `main` (gleicher Stand auf `gh-pages`) | Claude | erledigt am 29.12.2026 (Commit `e101482`), bytegleich mit dem Bau |
-| Repository öffentlich stellen: „Settings“, „General“, ganz unten „Danger Zone“, „Change visibility“, „Change to public“ | TL | offen |
-| Seite freischalten: „Settings“, „Pages“, „Deploy from a branch“, Zweig `main`, Ordner `/ (root)`, „Save“ | TL | offen |
-| Live-Abnahme (Abschnitt 5) | Claude | offen |
+| Repository öffentlich stellen | TL | erledigt am 29.12.2026 |
+| Seite freischalten | Claude | erledigt am 29.12.2026: Nach dem Commit `bd2755d` auf `gh-pages` hat GitHub die Seite veröffentlicht |
+| Live-Abnahme (Abschnitt 5) | Claude | bestanden am 29.12.2026 (`LIVE_ABNAHME.md`) |
 
 Ein erster Versuch vom 28.12.2026 liegt in einem Repository mit falschem Namen (`kaffee-simulationhttps-github.com-…`). Es wird nicht gebraucht, die TL kann es löschen.
 
